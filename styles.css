@@ -369,3 +369,32 @@ footer > div:last-child > div { font-size: .78rem; }
   [data-feed-window] { overflow-y: auto; }
   [data-feed-window] article[aria-hidden=true] { display: none; }
 }
+
+/* Homepage entries share the workspace icon layers and motion timeline. */
+[data-intro-nav] nav .site-nav-link { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .55rem .7rem; text-decoration: none; }
+[data-intro-nav] nav .site-nav-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-intro-nav] .folio-icon { width: 20px; height: 20px; }
+@media (max-width: 639px) {
+  [data-intro-nav] nav { gap: 0; }
+  [data-intro-nav] nav .site-nav-link { width: 40px; padding: .5rem; }
+  [data-intro-nav] .site-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  [data-intro-nav] > div { gap: .25rem; padding-inline: .65rem; }
+  [data-intro-nav] nav .site-nav-link { width: 34px; }
+  [data-intro-nav] > div > [data-slot=button] { padding-inline: .65rem; }
+}
+
+@media (max-width: 639px) {
+  [data-intro-nav] > div { gap: .4rem; padding-inline: .75rem; }
+  [data-intro-nav] .clyve-mark--small { width: 1.75rem; height: 1.75rem; }
+  [data-intro-nav] [role=img] { font-size: 1.1rem; }
+  [data-intro-nav] .folio-icon { width: 18px; height: 18px; }
+  [data-intro-nav] nav .site-nav-link { width: 36px; }
+  [data-intro-nav] > div > [data-slot=button] { padding-inline: .6rem; font-size: .8rem; }
+}
+@media (max-width: 359px) {
+  [data-intro-nav] > div { gap: .2rem; padding-inline: .5rem; }
+  [data-intro-nav] nav .site-nav-link { width: 32px; }
+  [data-intro-nav] > div > [data-slot=button] { padding-inline: .5rem; font-size: .75rem; }
+}

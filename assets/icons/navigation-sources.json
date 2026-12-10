@@ -58,6 +58,20 @@
       "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/landmark.svg",
       "sha256": "28408ef995796bffc390e8f217cdaa61e383627789d66300d4ff839248a3f144",
       "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "github",
+      "icon": "github",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/0.468.0/icons/github.svg",
+      "sha256": "793554449a3078923edeeff585ecc04c44b0d8de17f7e6b5b0e74399f0fd744b",
+      "adaptation": "Original geometry split into body/detail symbols; reuses existing workspace hover motion."
+    },
+    {
+      "glyph": "external-link",
+      "icon": "external-link",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/external-link.svg",
+      "sha256": "3891241b8c3bfc3a8a930078f26ffc5a7e9763da6d0162ace2050b28d4c1d1fe",
+      "adaptation": "Original geometry split into body/detail symbols; reuses existing workspace hover motion."
     }
   ]
 }
