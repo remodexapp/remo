@@ -11,7 +11,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {setTimeout as delay} from 'node:timers/promises';
 import {Interface,verifyTypedData,TypedDataEncoder} from '../app/vendor/ethers-6.17.0.js';
 import {runPrivateAgent,privateOrderTypes} from './private_agent.mjs';
-import {setupPrivateVenue} from './admission_fixture.mjs';
+import {setupPrivateVenue,waitForFixtureReceipt} from './admission_fixture.mjs';
 
 test('private SDK signs idempotent decisions, pins operator and keeps order fields off public RPC',{timeout:60000},async t=>{
     const f=await setupPrivateVenue(t);
@@ -113,7 +113,7 @@ for(const hub of [false,true]) test('private risk account and direct owner recei
     const cash=new Interface(['function faucet(uint256)','function approve(address,uint256)']);
     for(const [method,args] of [['faucet',[160000000]],['approve',[risk.address,160000000]]]) {
         const hash=await f.rpc('eth_sendTransaction',[{from:f.owner,to:f.manifest.quote,gas:'0x100000',data:cash.encodeFunctionData(method,args)}]);
-        assert.equal((await f.rpc('eth_getTransactionReceipt',[hash])).status,'0x1');
+        assert.equal((await waitForFixtureReceipt(f.rpc,hash)).status,'0x1');
     }
     await risk.write('deposit',[false,160000000]);
     await f.fundGrant({owner:f.seller,agent:asker,buy:false});

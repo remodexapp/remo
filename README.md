@@ -31,7 +31,7 @@ submit signed private orders, and verify batch outcomes onchain.
 ## The execution model
 
 ```mermaid
-flowchart LR
+flowchart TB
     W[Owner wallet] -->|Configure and fund| R[Stock-scoped risk account]
     W -->|Pair| A[Local agent]
     A -->|EIP-712 order over pinned TLS| O[Admission operator]
@@ -51,15 +51,15 @@ signatures, nonces, mandate versions, funding, asset profiles and the reference 
 
 | Component | Behavior | Implementation |
 | --- | --- | --- |
-| Research workspace | Markets, watchlists, stock details and Spread Radar | `app/`, `assets/` |
-| Local agent | Browser pairing, persistent signing journal and daily strategies | `tools/agent_bridge.mjs`, `tools/private_agent.mjs` |
-| Scoped authority | Market/session scope, expiry, spending limits, drawdown and revocation | `protocol/src/ElysiumStockRiskAccount.sol` |
-| Private admission | Pinned TLS, signed batch windows and accept/reject receipts | `tools/admission_private.mjs` |
-| Uniform batch clearing | Shared Hub, partial fills and zero fills | `protocol/src/ElysiumStockHub.sol` |
-| Reference delivery | Native HyperCore spot reads and authenticated cross-chain delivery | `HyperCorePriceRelay.sol`, `ElysiumReferenceReceiver.sol` |
-| Demand-based sponsorship | No new paid price update during idle operation; active demand remains budget-limited | `tools/elysium_reference_service.mjs` |
-| Holder tools | Wallet verification, balance checks, filters, alerts, CSV and API quotas | `tools/holder_radar.mjs`, `app/holder-utility.js` |
-| Launch binding | Five-second checks for a verified creator launch through reviewed ELYS HYPE factories | `tools/holder_launch_watch.mjs` |
+| Research workspace | Markets, watchlists, stock details and Spread Radar | [Browser workspace](app/) |
+| Local agent | Browser pairing, persistent signing journal and daily strategies | [Local agent](tools/private_agent.mjs) |
+| Scoped authority | Market/session scope, expiry, spending limits, drawdown and revocation | [Risk account](protocol/src/ElysiumStockRiskAccount.sol) |
+| Private admission | Pinned TLS, signed batch windows and accept/reject receipts | [Admission](tools/admission_private.mjs) |
+| Uniform batch clearing | Shared Hub, partial fills and zero fills | [Settlement Hub](protocol/src/ElysiumStockHub.sol) |
+| Reference delivery | Native HyperCore spot reads and authenticated cross-chain delivery | [Reference path](docs/architecture.md#reference-path) |
+| Demand-based sponsorship | No new paid price update during idle operation; active demand remains budget-limited | [Reference service](tools/elysium_reference_service.mjs) |
+| Holder tools | Wallet verification, balance checks, filters, alerts, CSV and API quotas | [Holder service](tools/holder_radar.mjs) |
+| Launch binding | Five-second checks for a verified creator launch through reviewed ELYS HYPE factories | [Launch watcher](tools/holder_launch_watch.mjs) |
 
 ## Product views
 

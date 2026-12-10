@@ -10,7 +10,7 @@ import {jobName,readSealedJob,privateActionTx} from './private_sponsor.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
 import {Wallet,Interface} from '../app/vendor/ethers-6.17.0.js';
 import {getPrivateChallenge,submitPrivateOrder,verifyPrivateReceipt,getPrivateStatus,inspectPrivateSettlement} from './admission_private.mjs';
-import {setupPrivateVenue} from './admission_fixture.mjs';
+import {setupPrivateVenue,waitForFixtureReceipt} from './admission_fixture.mjs';
 
 const orderTypes={Order:['address owner','address agent','bool buy','uint64 lots','uint64 limitPrice','uint64 version','uint64 nonce','uint64 expiry','bytes32 batchId'].map(s=>{const [type,name]=s.split(' ');return {type,name};})};
 for (const hub of [false,true]) {
@@ -31,7 +31,7 @@ for (const hub of [false,true]) {
         const cash=new Interface(['function faucet(uint256)','function approve(address,uint256)']);
         for (const [method,args] of [['faucet',[budget]],['approve',[risk.address,budget]]]) {
             const tx=await f.rpc('eth_sendTransaction',[{from:f.owner,to:f.manifest.quote,gas:'0x100000',data:cash.encodeFunctionData(method,args)}]);
-            assert.equal((await f.rpc('eth_getTransactionReceipt',[tx])).status,'0x1');
+            assert.equal((await waitForFixtureReceipt(f.rpc,tx)).status,'0x1');
         }
         await risk.write('deposit',[false,budget]);
         await f.fundGrant({owner:f.seller,agent:seller.address,buy:false});
@@ -245,7 +245,7 @@ test('shared keeper settles the scoped job and rejects sibling evidence at the s
     const siblingAbi=venueInterface(cancelAbi,otherStock);
     const data=siblingAbi.encodeFunctionData('cancelIntent',[order.owner,order.agent,order.version,order.nonce]);
     const siblingHash=await f.rpc('eth_sendTransaction',[{from:f.owner,to:market,data,gas:'0x493e0'}]);
-    const mined=await f.rpc('eth_getTransactionReceipt',[siblingHash]);
+    const mined=await waitForFixtureReceipt(f.rpc,siblingHash);
     assert.equal(mined.status,'0x1');assert.equal(siblingAbi.parseLog(mined.logs[0]).args.agent,wallet.address);
     assert.equal(venueInterface(cancelAbi,marketId).parseLog(mined.logs[0]),null);
     await assert.rejects(inspectPrivateSettlement({...options,local:f.local,rpc:f.rpcUrl,order,signature,receipt:proof,txHash:siblingHash}),/another instruction/);

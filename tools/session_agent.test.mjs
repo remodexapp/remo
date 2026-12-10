@@ -11,6 +11,7 @@ import {promisify} from 'node:util';
 import {setTimeout as delay} from 'node:timers/promises';
 import {Interface,ContractFactory,getAddress} from '../app/vendor/ethers-6.17.0.js';
 import {runSession} from './session_agent.mjs';
+import {waitForFixtureReceipt} from './admission_fixture.mjs';
 
 const cli = fileURLToPath(new URL('./session_agent.mjs',import.meta.url));
 const protocol = fileURLToPath(new URL('../protocol/',import.meta.url));
@@ -58,7 +59,7 @@ test('session journal and owner mandate through actual Anvil transactions', {tim
     const owner = getAddress((await rpc('eth_accounts'))[0]);
     async function send(data,to) {
         const hash = await rpc('eth_sendTransaction',[{from:owner,gas:'0x989680',data,...(to?{to}:{})}]);
-        const r = await rpc('eth_getTransactionReceipt',[hash]);
+        const r = await waitForFixtureReceipt(rpc,hash);
         assert.equal(r.status,'0x1');
         return r;
     }

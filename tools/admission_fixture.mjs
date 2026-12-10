@@ -14,6 +14,17 @@ const protocol=fileURLToPath(new URL('../protocol/',import.meta.url));
 const exec=promisify(execFile);
 const listen=s=>new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));
 const shut=s=>new Promise(resolve=>s.close(resolve));
+
+export async function waitForFixtureReceipt(rpc,hash) {
+    // Automining can complete after the submission response under test load.
+    for (let attempt=0;attempt<40;attempt++) {
+        const receipt=await rpc('eth_getTransactionReceipt',[hash]);
+        if (receipt) return receipt;
+        await delay(25);
+    }
+    throw Error(`Local fixture transaction ${hash} did not mine within one second.`);
+}
+
 export async function setupPrivateVenue(t,{hub=false,sibling=false}={}) {
     const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'folio-private-'));
     const stateDir=path.join(tmp,'operator');
@@ -42,14 +53,7 @@ export async function setupPrivateVenue(t,{hub=false,sibling=false}={}) {
     await listen(proxy);const rpcUrl='http://127.0.0.1:'+proxy.address().port;
     async function send(from,data,to) {
         const hash=await rpc('eth_sendTransaction',[{from,data,gas:'0xb71b00',...(to?{to}:{})}]);
-        // Automining can complete after the submission response under test load.
-        let r;
-        for (let attempt=0;attempt<40;attempt++) {
-            r=await rpc('eth_getTransactionReceipt',[hash]);
-            if (r) break;
-            await delay(25);
-        }
-        if (!r) throw Error('Local fixture transaction did not mine within one second.');
+        const r=await waitForFixtureReceipt(rpc,hash);
         if (r.status!=='0x1') throw Error('Local fixture transaction reverted.');return r;
     }
     async function deploy(name,source,args) {
