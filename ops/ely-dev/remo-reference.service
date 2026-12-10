@@ -1,0 +1,34 @@
+[Unit]
+Description=REMO Elysium native price reference service
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/remo/enable-reference-service
+ConditionPathExists=/etc/remo/reference-release.json
+ConditionPathExists=/etc/remo/reference.env
+ConditionPathExists=/var/lib/remo-reference/reference-payer.key
+
+ConditionPathExists=/etc/remo/enable-live-reference
+
+[Service]
+Type=simple
+User=remo-reference
+Group=remo-reference
+WorkingDirectory=/opt/remo-runtime
+EnvironmentFile=/etc/remo/reference.env
+ExecStart=/opt/remo-node/bin/node tools/elysium_reference_service.mjs --watch --broadcast --state-dir /var/lib/remo-reference --release /etc/remo/reference-release.json --demand-dir /var/lib/remo-reference-demand --market-release /opt/remo-runtime/app/private-markets.json
+StateDirectory=remo-reference
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

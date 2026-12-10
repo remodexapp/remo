@@ -1,0 +1,44 @@
+[data-title-scene] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #091215;
+}
+[data-title-scene]::before { content: none; }
+.title-animation {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .42;
+  filter: saturate(.55);
+  pointer-events: none;
+}
+.title-animation video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--banner-position, 50% 50%);
+}
+.title-animation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(9 18 21 / 72%), rgb(9 18 21 / 20%));
+}
+[data-title-scene="trade"] { --banner-position: 50% 58%; }
+[data-title-scene="receipts"] { --banner-position: 50% 62%; }
+[data-title-scene="market"] { --banner-position: 50% 60%; }
+.workspace-banner--page {
+  min-height: 196px;
+  margin-bottom: 24px;
+  padding-block: 36px;
+}
+.workspace-banner--page .workspace-page-title, #legacy-heading { margin: 0; }
+#portfolio { max-width: none; }
+#portfolio > :is(.lookup-panel, .portfolio-balances) { max-width: 48rem; }
+#legacy-banner { grid-area: title; }
+@media (max-width: 600px) {
+  .workspace-banner--page { min-height: 261px; }
+  .title-animation { opacity: .32; }
+}

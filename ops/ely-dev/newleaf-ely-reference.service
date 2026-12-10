@@ -1,0 +1,32 @@
+[Unit]
+Description=REMO Elysium native price reference service
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/newleaf-ely/enable-reference-service
+ConditionPathExists=/etc/newleaf-ely/reference-release.json
+ConditionPathExists=/etc/newleaf-ely/reference.env
+ConditionPathExists=/var/lib/newleaf-ely-reference/reference-payer.key
+
+[Service]
+Type=simple
+User=newleaf-ely-reference
+Group=newleaf-ely-reference
+WorkingDirectory=/opt/newleaf-ely
+EnvironmentFile=/etc/newleaf-ely/reference.env
+ExecStart=/opt/newleaf-ely-node/bin/node tools/elysium_reference_service.mjs --watch --broadcast --state-dir /var/lib/newleaf-ely-reference --release /etc/newleaf-ely/reference-release.json
+StateDirectory=newleaf-ely-reference
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

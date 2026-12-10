@@ -1,0 +1,47 @@
+(remo_site) {
+ root * /var/www/remo/current
+ encode zstd gzip
+ @private path /tools/* /protocol/* /migration/* /ops/* /output/* /.git/* /*.md
+ respond @private 404
+ handle /api/radar/* {
+  reverse_proxy 127.0.0.1:49276
+ }
+ handle /app/holder-utility.json {
+  root * /var/lib/remo-public
+  rewrite * /holder-utility.json
+  header Cache-Control no-store
+  file_server
+ }
+ handle /app/underlying-quotes.json {
+  root * /var/lib/remo-public
+  rewrite * /underlying-quotes.json
+  header Cache-Control no-store
+  file_server
+ }
+ handle /app/market-activity.json {
+  root * /var/lib/remo-public
+  rewrite * /market-activity.json
+  header Cache-Control no-store
+  file_server
+ }
+ handle {
+  header Cache-Control no-cache
+  file_server
+ }
+ header {
+  X-Content-Type-Options nosniff
+  Referrer-Policy strict-origin-when-cross-origin
+ }
+}
+remo.example.com {
+ import remo_site
+}
+www.remo.example.com {
+ redir https://remo.example.com{uri} permanent
+}
+http://remo.example.com, http://www.remo.example.com {
+ redir https://remo.example.com{uri} permanent
+}
+http://203.0.113.10, http://localhost, http://127.0.0.1 {
+ import remo_site
+}

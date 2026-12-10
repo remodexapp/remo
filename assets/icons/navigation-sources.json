@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/lucide-icons/lucide",
+  "commit": "c1a02a04d4f3f7049d44567d62b8b06cff0b9103",
+  "license": "https://lucide.dev/license",
+  "icons": [
+    {
+      "glyph": "trade-arrows",
+      "icon": "arrow-left-right",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/arrow-left-right.svg",
+      "sha256": "2d64da427cbb3f14e522658459903829575b09ec15162c1a69ea6ad341a4359a",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "holdings-pie",
+      "icon": "chart-pie",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/chart-pie.svg",
+      "sha256": "1ae765b638fe588b392f7da6e2c274fb438b257d936f9f4c7d548c73d5f9d8a1",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "order-list",
+      "icon": "clipboard-list",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/clipboard-list.svg",
+      "sha256": "2b91abc2e8ee8ba4c2e0f77d506a47a7a9774b0d4de3fa4b27e822a6376ab892",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "withdrawal",
+      "icon": "banknote-arrow-down",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/banknote-arrow-down.svg",
+      "sha256": "1f78b83dd9b1212fd461b866eba14371cedcaacce3c13c38e877853570a1562a",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "agent-key",
+      "icon": "key-round",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/key-round.svg",
+      "sha256": "f8cdea843754ed360e36b04bf6aa2c2b3610935dd39ffc685a36c4d0a05be248",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "instruction-list",
+      "icon": "list-ordered",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/list-ordered.svg",
+      "sha256": "df549e10677b86c9a9f07c0c696b40a4937019212e73bc982a4e8dae7c557d8f",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "order-book",
+      "icon": "book-open-text",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/book-open-text.svg",
+      "sha256": "a73c44b3e7586317a1766b529e345a2c94cdd70d838a61c7b05432737b81eb7f",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    },
+    {
+      "glyph": "settlement-bank",
+      "icon": "landmark",
+      "source": "https://github.com/lucide-icons/lucide/blob/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/landmark.svg",
+      "sha256": "28408ef995796bffc390e8f217cdaa61e383627789d66300d4ff839248a3f144",
+      "adaptation": "Original geometry split into body/detail symbols; inherits the existing 1.7px rounded stroke and hover motion."
+    }
+  ]
+}

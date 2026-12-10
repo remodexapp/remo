@@ -1,0 +1,68 @@
+{
+  "chainId": 99901,
+  "chainName": "Elysium",
+  "rpcUrl": "https://rpc.elysium.kinetiq.xyz",
+  "explorerUrl": "https://elyscan.live",
+  "nativeCurrency": {
+    "name": "HYPE",
+    "symbol": "HYPE",
+    "decimals": 18
+  },
+  "quoteSymbol": "USDC",
+  "quoteAddress": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+  "quoteDecimals": 6,
+  "status": "active",
+  "publicOrigin": "https://remodex.app",
+  "localRpcUrl": "http://127.0.0.1:19545",
+  "localWebPort": 49273,
+  "storageNamespace": "newleaf-ely-99901",
+  "deployment": {
+    "ready": true,
+    "deployer": "0x7F7f2437f9ba7414781EA457AAB23a8723B90775",
+    "blockers": [],
+    "phase": "public-live",
+    "contracts": {
+      "hub": "0xd8E3684197B81Add193526B9C31b86e311263e7F",
+      "receiver": "0xB7D247f7F6ce75cc72927560633fB5bE89F3e71C",
+      "sourceRelay": "0x4141efec06821Db0ea8D824A608dB698DbD111cA",
+      "sourceChainId": 999
+    },
+    "publicDomainPending": false
+  },
+  "settlementReference": {
+    "type": "hypercore-spot-v1",
+    "sourceChainId": 999,
+    "targetChainId": 99901,
+    "quoteCurrency": "USDC",
+    "markets": [
+      "NVDA",
+      "SPY",
+      "QQQ",
+      "SKHY",
+      "MU",
+      "ANT",
+      "EQQQQ",
+      "EQSPY",
+      "EQNVDA",
+      "EQTSLA",
+      "EQAAPL",
+      "EQGOOG",
+      "EQMETA",
+      "EQMSFT",
+      "EQAMZN",
+      "EQMU",
+      "EQSPCX",
+      "EQANT"
+    ],
+    "maxReferenceAgeSeconds": 600,
+    "maxDeliveryDelaySeconds": 600,
+    "status": "deployed-live-delivery-observed"
+  },
+  "capabilities": {
+    "legacyMarket": false,
+    "privateOrders": true,
+    "dailyStrategies": true,
+    "holderRadar": true,
+    "feeCollection": false
+  }
+}

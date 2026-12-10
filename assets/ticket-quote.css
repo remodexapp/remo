@@ -1,0 +1,57 @@
+#use-reference {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 26px;
+  color: var(--brand-deep);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+#use-reference:disabled { color: var(--muted-foreground); text-decoration: none; }
+
+#quote-updated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+#quote-details[data-indicative] .quote-number { color: var(--muted-foreground); }
+
+.desk-preview {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--folio-radius-control);
+  background: var(--background);
+}
+.desk-preview .ticket-value {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+}
+.desk-preview .ticket-value label {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 480;
+}
+.desk-preview .ticket-value output {
+  max-width: 100%;
+  margin-inline-start: auto;
+  font-size: 24px;
+  font-weight: 580;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  text-align: end;
+}
+.desk-preview :is(#reference-difference, #strategy-plan-preview) {
+  display: block;
+  margin: 8px 0 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: end;
+}

@@ -1,0 +1,125 @@
+html:has(.folio-detail[open]) { overflow: hidden; }
+.folio-detail {
+  --detail-gutter: 28px;
+  --detail-edge: clamp(6px, 1vw, 14px);
+  position: fixed;
+  inset: var(--detail-edge) var(--detail-edge) auto auto;
+  width: 31rem;
+  max-width: calc(100% - 2 * var(--detail-edge));
+  height: calc(100vh - 2 * var(--detail-edge));
+  height: calc(100dvh - 2 * var(--detail-edge));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--folio-radius-frame);
+  overflow: hidden;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: -8px 0 40px rgb(12 35 22 / 10%);
+}
+.folio-detail[open] { display: flex; flex-direction: column; }
+.folio-detail:has(.stock-reference) { width: 46rem; }
+.folio-detail::backdrop { background: rgb(13 31 23 / 24%); backdrop-filter: blur(2px); }
+.folio-detail-head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  flex: none;
+  padding: 22px var(--detail-gutter) 23px;
+  border-radius: 0 0 var(--folio-radius-panel) var(--folio-radius-panel);
+  background: var(--forest);
+  color: #f7fbf5;
+  text-align: center;
+}
+.folio-detail-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 9px;
+  border-radius: 50%;
+  background: #dfeedd;
+  color: var(--forest);
+}
+.folio-detail-mark:has(img) { background: var(--card); }
+.folio-detail-mark img { width: 32px; height: 32px; object-fit: contain; border-radius: 50%; }
+.folio-detail-mark svg { width: 22px; height: 22px; }
+.folio-detail-heading { min-width: 0; }
+.folio-detail-heading span {
+  display: block;
+  color: #c8d8ca;
+  font: 580 12px/1.5 var(--heading);
+  letter-spacing: .05em;
+}
+.folio-detail-heading span:empty, .folio-detail-summary:empty { display: none; }
+.folio-detail-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 550 30px/1.13 var(--heading);
+  letter-spacing: -.052em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.folio-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  color: #deeadf;
+  background: transparent;
+}
+.folio-detail-close:enabled:hover { background: #315241; color: #f7fbf5; }
+.folio-detail-close:focus-visible { outline-color: var(--primary); outline-offset: -3px; }
+.folio-detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px var(--detail-gutter) 28px;
+}
+.folio-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-inline: var(--detail-gutter);
+  padding-block: 14px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+.folio-detail-actions:empty { display: none; }
+.folio-detail-actions > :is(a,button) { flex: 1 1 0; min-height: 44px; text-align: center; }
+.folio-detail-actions > .primary { flex-grow: 1.3; }
+.folio-detail:has(.stock-reference) .folio-detail-head {
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 14px;
+  padding-inline-end: 70px;
+  text-align: left;
+}
+.folio-detail:has(.stock-reference) .folio-detail-mark { width: 48px; height: 48px; margin: 0; }
+@media (max-width: 480px) {
+  .folio-detail { --detail-gutter: 17px; }
+  .folio-detail-heading h2 { font-size: 26px; }
+  .folio-detail-actions > :is(a,button) { padding-inline: 8px; }
+}
+@media (max-height: 580px) {
+  .folio-detail-head { padding-block: 10px; }
+  .folio-detail-head .folio-detail-mark { display: none; }
+  .folio-detail-head { padding-inline: 54px; }
+  .folio-detail-heading h2 { font-size: 21px; }
+  .folio-detail:has(.stock-reference) .folio-detail-head { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio-detail[open] { animation: folio-detail-enter 220ms cubic-bezier(.2,.8,.2,1); }
+  .folio-detail[open]::backdrop { animation: folio-detail-dim 160ms ease-out; }
+  @keyframes folio-detail-enter { from { transform: translateX(38px); opacity: .55; } }
+  @keyframes folio-detail-dim { from { opacity: 0; } }
+}

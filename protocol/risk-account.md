@@ -1,0 +1,32 @@
+# Folio risk account
+
+One non-upgradeable account holds positions in one immutable market for one immutable owner. During deployment, the owner selects the market address and supplies its independently verified deployed-runtime hash, including immutables. A matching hash establishes the supplied identity. Verify the chain, known release, token addresses, feeds and operator when preparing deployment. Each account has its own capital, policy, high-water mark and budgets. Multiple accounts have independent limits.
+
+The owner approves the account for a token amount and calls `deposit(isBase, amount)`. Only the owner can fund escrow, change policy, or withdraw to the owner address. The account approves the pinned market for exactly the deposit and clears the allowance afterward. Direct base or quote transfers are outside marked escrow and can be returned to the owner with `recoverLoose(isBase)`. The session has trading and cancellation authority. The account exposes no arbitrary execution or transferable claims.
+
+## Permission and budget
+
+`Policy` contains the session address, per-order, UTC-day and lifetime caps in six-decimal quote units, maximum drawdown in basis points, and absolute Unix expiry. Both trade directions share the same three caps. The full set of initial limits becomes effective at deployment. A same-key change that only tightens policy applies immediately. Any wider limit, later expiry, replacement session, or mixture of wider and tighter values schedules a proposal at least 24 hours ahead. The owner calls `activate()` after the delay. To tighten immediately during a broader revision, submit the restrictive changes first. `revoke()` disables trading and deletes pending changes. Every applied revision increments the policy version. Account withdrawals and `cancelOrder()` also invalidate outstanding signed versions. Reusing an old session key requires the delay and a new version. Established usage survives every revision and full withdrawal.
+
+**Private venue.** `settlementProtected()` is true for the pinned standalone private market that implements the `FolioPrivateRisk/1` marker. The account enrolls itself during construction. The order owner is the account, the signing agent is its session and the signed version is `policyVersion()`. The operator and the private market authenticate EIP-712 orders. The market validates account, beneficiary and agent restrictions, available custody, expiry, nonce and policy before matching. It calls `authorizePrivateOrder` for each positive fill before moving that fill's balances in the same transaction. This hook accepts only the immutable market.
+
+The private preflight checks the full order against all three caps at the higher of the oracle mark and signed limit. At execution the unit charge is the **largest of mark, signed limit and actual execution price**. The per-order cap covers the full signed quantity at this unit charge. Daily and lifetime charges cover filled lots. A partially filled order consumes its nonce, unfilled lots incur no charge and failed batches roll back all writes. A sale that clears above its ask therefore consumes at least its actual proceeds in budget. Private intents can span UTC midnight. Funds and budget remain unreserved until atomic settlement, which charges the execution day. Several individually admissible intents can compete for the same funds or budget.
+
+**Legacy Robinhood guarded market.** `settlementProtected()` is false. The account submits public orders as both owner and agent under a one-order self-mandate. It screens the beneficiary and session against the stock blocklist and cash freeze state at submission. `lots × max(mark, limit)` is debited on submission for both sides. Cancellation and zero or partial fills preserve this debit. A sale can clear above both submission inputs on this market, so this metric caps submitted exposure and can be lower than realized turnover. Open orders expire by the earlier of session expiry and the next UTC midnight. An expired order may occupy escrow until cleared or voided. Tightening, revoking, cancelling or withdrawing voids a pending legacy order, including between cutoff and settlement. The legacy bytecode has no callback into the account when it clears.
+
+## Drawdown and capital flows
+
+Equity in quote micro-units is free and locked quote plus the marked value of free and locked base, rounded down. The market supplies the base/quote mark through its feed checks. A new observed peak persists on successful trading calls or a permissionless `checkpoint()`. Passive price spikes between observations are outside the high-water record. Drawdown at or beyond the configured percentage of the observed peak blocks purchases. A zero threshold blocks any observed loss. Sales still require valid pricing, caps and custody. Purchases resume when observed equity recovers inside the threshold. Private fills recheck drawdown at settlement. In the legacy route an intervening drawdown requires a checkpoint to void an already queued buy before clear.
+
+Deposits and priced withdrawals scale the previous peak by the ratio of post-flow equity to pre-flow equity, rounding the result up. This preserves the percentage loss across funding changes. A fully emptied account starts a fresh capital episode. During oracle failure owner withdrawals remain available subject to venue custody and token restrictions. A partial withdrawal in that condition retains the prior peak conservatively, and an account holding only sub-micro dust may require a full exit before redeposit. Daily and lifetime usage are independent of deposits and withdrawals.
+
+## Local checks
+
+Run from `protocol/`:
+
+```sh
+forge test --offline --match-path test/FolioRiskAccount.t.sol --gas-report
+forge build src/FolioRiskAccount.sol --offline --sizes
+```
+
+The dedicated tests exercise actual legacy settlement and the standalone private venue with signed orders, including a sale that clears above its ask and a revoked signature rejected after preflight. Other cases cover accounting, capital flows, oracle failure, session and market binding, cooldowns, expiry, overnight reservation release and cancellation. Local Solidity 0.8.37 with the repository optimizer settings produced 13,012 bytes of account runtime. The three-signature integration test used 627,306 gas for the whole test body, which includes signing helpers, preflight and assertions.

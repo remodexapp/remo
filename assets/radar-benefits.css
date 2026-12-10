@@ -1,0 +1,31 @@
+.radar-benefits { margin-top: 16px; padding: 20px 22px; min-width: 0; }
+.radar-benefits .section-head { gap: 12px; flex-wrap: wrap; }
+.radar-benefits h2 { font-size: 21px; }
+.radar-benefits h3 { font-size: 17px; margin: 0 0 8px; }
+.radar-benefits .section-head a { font-size: 13px; }
+.radar-benefit-access { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block: 16px 10px; }
+.radar-benefit-access > p { flex: 1 1 260px; margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.radar-benefits fieldset { margin: 18px 0 10px; padding: 0; border: 0; min-width: 0; }
+.radar-benefits legend { font-size: 17px; font-weight: 620; margin-bottom: 12px; }
+.radar-benefit-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 14px; }
+.radar-benefit-fields label { display: grid; gap: 6px; align-content: start; min-width: 0; color: var(--foreground); font-size: 13px; font-weight: 550; }
+.radar-benefit-fields :is(input,select) { width: 100%; min-width: 0; min-height: 44px; margin: 0; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--input); border-radius: var(--folio-radius-control); color: var(--foreground); background-color: var(--card); }
+.radar-benefits fieldset:disabled { opacity: .65; }
+.radar-benefit-message { font-size: 14px; margin: 12px 0; overflow-wrap: anywhere; }
+.radar-benefit-message:empty { display: none; }
+.radar-benefit-message[data-error] { color: var(--destructive); }
+.radar-benefit-table { margin-block: 16px 24px; overflow-x: auto; }
+.radar-benefit-table table { min-width: 800px; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.radar-benefit-table th { white-space: nowrap; }
+.radar-benefit-alerts { padding-top: 20px; border-top: 1px solid var(--border); }
+.radar-benefit-alerts form + .radar-benefit-access { margin-top: 20px; }
+.radar-benefit-alerts fieldset > button { margin-top: 14px; }
+.radar-benefit-list { list-style: none; padding: 0; margin: 10px 0 22px; }
+.radar-benefit-list li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-block: 10px; border-bottom: 1px solid var(--border); font-size: 14px; overflow-wrap: anywhere; }
+.radar-benefit-list li > span { flex: 1 1 240px; }
+.radar-benefit-api { padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; }
+.radar-benefit-api summary { cursor: pointer; font-weight: 620; min-height: 36px; }
+.radar-benefit-api p { max-width: 75ch; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.radar-benefit-api pre { overflow-x: auto; padding: 12px; background: var(--muted); border-radius: var(--folio-radius-control); font-size: 12px; }
+@media (max-width: 900px) { .radar-benefit-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 530px) { .radar-benefits { padding-inline: 14px; } .radar-benefit-fields { grid-template-columns: minmax(0,1fr); } .radar-benefits .radar-actions { align-items: stretch; } .radar-benefits .radar-actions > button { flex: 1 1 140px; } }

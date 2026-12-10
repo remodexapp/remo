@@ -1,0 +1,77 @@
+{
+  "chainId": 99901,
+  "markets": {
+    "NVDA": {
+      "bindPort": 29443,
+      "upstreamPort": 19443
+    },
+    "SPY": {
+      "bindPort": 29444,
+      "upstreamPort": 19444
+    },
+    "QQQ": {
+      "bindPort": 29445,
+      "upstreamPort": 19445
+    },
+    "SKHY": {
+      "bindPort": 29446,
+      "upstreamPort": 19446
+    },
+    "MU": {
+      "bindPort": 29447,
+      "upstreamPort": 19447
+    },
+    "ANT": {
+      "bindPort": 29448,
+      "upstreamPort": 19448
+    },
+    "EQQQQ": {
+      "bindPort": 29449,
+      "upstreamPort": 19449
+    },
+    "EQSPY": {
+      "bindPort": 29450,
+      "upstreamPort": 19450
+    },
+    "EQNVDA": {
+      "bindPort": 29451,
+      "upstreamPort": 19451
+    },
+    "EQTSLA": {
+      "bindPort": 29452,
+      "upstreamPort": 19452
+    },
+    "EQAAPL": {
+      "bindPort": 29453,
+      "upstreamPort": 19453
+    },
+    "EQGOOG": {
+      "bindPort": 29454,
+      "upstreamPort": 19454
+    },
+    "EQMETA": {
+      "bindPort": 29455,
+      "upstreamPort": 19455
+    },
+    "EQMSFT": {
+      "bindPort": 29456,
+      "upstreamPort": 19456
+    },
+    "EQAMZN": {
+      "bindPort": 29457,
+      "upstreamPort": 19457
+    },
+    "EQMU": {
+      "bindPort": 29458,
+      "upstreamPort": 19458
+    },
+    "EQSPCX": {
+      "bindPort": 29459,
+      "upstreamPort": 19459
+    },
+    "EQANT": {
+      "bindPort": 29460,
+      "upstreamPort": 19460
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "chainId": 99901,
+  "stock": "0x3ADb8e7a4EDa0A1581b59AA168Aa5dbCB2880f51",
+  "cash": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+  "stockUsd": "",
+  "cashUsd": "",
+  "stockHeartbeat": 3600,
+  "cashHeartbeat": 86400,
+  "deployment": null,
+  "status": "predeployment"
+}

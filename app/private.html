@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trading desk · REMO</title>
+  <script>
+    const target = new URL('./', location.href)
+    target.search = location.search
+    target.hash = ['#trade', '#strategies', '#account', '#receipts'].includes(location.hash) ? location.hash : '#trade'
+    location.replace(target)
+  </script>
+<link rel="stylesheet" href="/assets/clyve-brand.css?v=f4cc03ae368b">
+</head>
+<body><a href="./#trade">Open trading desk</a></body>
+</html>

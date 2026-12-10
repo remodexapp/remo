@@ -1,0 +1,124 @@
+{
+  "description": "Full-frame, published stock video backgrounds. Each page uses a distinct source. Only delivery encoding and CSS presentation are adapted; no generated visual assets.",
+  "animations": [
+    {
+      "scene": "overview",
+      "file": "overview.mp4",
+      "page": "https://www.pexels.com/video/futuristic-financial-data-animation-34645321/",
+      "source": "https://videos.pexels.com/video-files/34645321/14684009_3840_2160_30fps.mp4",
+      "title": "Futuristic Financial Data Animation",
+      "creator": "Chandresh Uike",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "22400c648610bba1ca4b6118e27d61a50ce5d69df36cba071ca81d305740322c",
+      "originalSha256": "a576e3f1485294454eb74728a6d2c97b9faeaa96ad98a14e5cd4c58e23b3ac5c"
+    },
+    {
+      "scene": "markets",
+      "file": "markets.mp4",
+      "page": "https://www.pexels.com/video/video-of-stock-exchange-7580448/",
+      "source": "https://videos.pexels.com/video-files/7580448/7580448-uhd_4096_2160_25fps.mp4",
+      "title": "Video of Stock Exchange by Tima Miroshnichenko",
+      "license": "https://www.pexels.com/license/",
+      "sha256": "db4b8b615017780c949fd49d0e5ccae21a0affad60b808da48d508fc72a9d186",
+      "originalUnmodified": false,
+      "adaptation": "Original footage transcoded to 960px H.264 for web delivery; no generated imagery.",
+      "originalSha256": "c7a46dc37deff2e48444aa7c1165df38eaf216524d963d58dc4228dd74c35fbc"
+    },
+    {
+      "scene": "trade",
+      "file": "trade.mp4",
+      "page": "https://www.pexels.com/video/woman-counting-money-6266290/",
+      "source": "https://videos.pexels.com/video-files/6266290/6266290-uhd_3840_2160_25fps.mp4",
+      "title": "woman counting money",
+      "creator": "Tima Miroshnichenko",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "2a050842afc077dcd8cf35d6b874500373add6390231ca55b9c5b0f4fa0dc725",
+      "originalSha256": "92d9c827c969e5853848d0025a68bb7139decf5982a2709d23a30f6b6fdaa74f"
+    },
+    {
+      "scene": "strategies",
+      "file": "strategies.mp4",
+      "page": "https://www.pexels.com/video/a-person-marking-on-calendar-9057559/",
+      "source": "https://videos.pexels.com/video-files/9057559/9057559-uhd_3840_2160_25fps.mp4",
+      "title": "a person marking on calendar",
+      "creator": "SHVETS production",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "bc973cd88a799b6310caf69af965ea6c6ef43a6ffb0566b666e6b62f248cc356",
+      "originalSha256": "21dcde40596846594e2a7b34e677cb4f493a5fe764cf188c163f074272efd472"
+    },
+    {
+      "scene": "portfolio",
+      "file": "portfolio.mp4",
+      "page": "https://www.pexels.com/video/close-up-view-of-one-dollar-bill-and-coins-1797019/",
+      "source": "https://videos.pexels.com/video-files/1797019/1797019-uhd_3840_2160_24fps.mp4",
+      "title": "close up view of one dollar bill and coins",
+      "creator": "Miguel Á. Padriñán",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "1ef8df44165f20006b4a96e33e0b114971c7c70fc1ed64cbb6df840aeb4a7ec3",
+      "originalSha256": "ee000f0f8b89aac60d8d1401697f1fbb3eae96f3373fb03d983a02782b1c8da3"
+    },
+    {
+      "scene": "account",
+      "file": "account.mp4",
+      "page": "https://www.pexels.com/video/futuristic-digital-security-concept-animation-40607898/",
+      "source": "https://videos.pexels.com/video-files/40607898/17347441_3840_2160_30fps.mp4",
+      "title": "futuristic digital security concept animation",
+      "creator": "Chandresh Uike",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "955dc7e2579f646ce0f3ec21657d3b3738149b1ebedbfc936b062f6d730a4d40",
+      "originalSha256": "690c43458acee452199edb2f3402235be66ff72288ac3f87bcf5ff30cc181090"
+    },
+    {
+      "scene": "transactions",
+      "file": "transactions.mp4",
+      "page": "https://www.pexels.com/video/close-up-footage-of-a-spreadsheet-7055344/",
+      "source": "https://videos.pexels.com/video-files/7055344/7055344-uhd_3840_2160_30fps.mp4",
+      "title": "close up footage of a spreadsheet",
+      "creator": "Kindel Media",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "10520607986d225219bd6af3d98ddfc76e332794efc5234f4ac8c8118cc03d24",
+      "originalSha256": "e73424147a442ba9a0d147b0cb6b94f364b9fb233d796eca25064bb22338a4f2"
+    },
+    {
+      "scene": "receipts",
+      "file": "receipts.mp4",
+      "page": "https://www.pexels.com/video/impresora-19897022/",
+      "source": "https://videos.pexels.com/video-files/19897022/19897022-uhd_3840_2160_25fps.mp4",
+      "title": "impresora",
+      "creator": "LISTOS PARA RODAR | Productora",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "89373cd37c118a837c6a645b41ecbf0ef05d2d85bcd64c1c3988041d0c22f7d1",
+      "originalSha256": "35bff65e3f47bf659eb0945a82341285f92cabfed97a8adcfafcdffd6de4f45f"
+    },
+    {
+      "scene": "market",
+      "file": "market.mp4",
+      "page": "https://www.pexels.com/video/a-person-checking-the-documents-8529094/",
+      "source": "https://videos.pexels.com/video-files/8529094/8529094-uhd_4096_2160_25fps.mp4",
+      "title": "a person checking the documents",
+      "creator": "kaboompics",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "Original footage resized to 1280px, muted, capped at 12 seconds for web delivery. No generated imagery.",
+      "sha256": "1559f14920f7230c5565dc4e2836dab17779eaed8225ac1d126088f1a9fc09c3",
+      "originalSha256": "33565f3c5b524f3b37d358228c5a089e378223fdbfa72a3ff005e3d3e822d97d"
+    },
+    {
+      "scene": "spread-radar",
+      "file": "spread-radar.mp4",
+      "page": "https://www.pexels.com/video/financial-market-7579577/",
+      "source": "https://videos.pexels.com/video-files/7579577/7579577-uhd_4096_2160_25fps.mp4",
+      "title": "Financial Market",
+      "creator": "Tima Miroshnichenko",
+      "license": "https://www.pexels.com/license/",
+      "adaptation": "A muted 5.5-second excerpt starting at 1 second, resized to 1280px for web delivery. Decorative footage only.",
+      "sha256": "802a8cf45b68612e608ff4ffade37511cb52fc1b125af660636f79600a74675c"
+    }
+  ]
+}

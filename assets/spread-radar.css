@@ -1,0 +1,82 @@
+.radar-toolbar, .radar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.radar-toolbar {
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.radar-toolbar .market-stock-identity { flex: 1 1 160px; }
+.radar-actions > button { white-space: nowrap; }
+
+.radar-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.radar-sources > div { padding: 20px 22px; min-width: 0; }
+.radar-sources > div + div { border-inline-start: 1px solid var(--border); }
+.radar-sources dt, .radar-comparisons dt { font-weight: 620; }
+.radar-sources dd, .radar-comparisons dd { margin: 0; }
+.radar-sources [data-price] {
+  padding-block: 6px;
+  overflow-wrap: anywhere;
+  font: 650 clamp(23px, 2.35vw, 35px)/1.15 var(--heading);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.radar-sources dd[data-status], .radar-sources dd[data-time], .radar-note {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.radar-sources [data-time] time { white-space: nowrap; }
+.radar-sources [data-time] > span { display: block; }
+.radar-sources [data-status][data-warning] { color: #ebc98a; }
+
+.radar-spread { margin-top: 16px; padding: 20px 22px; }
+.radar-spread .section-head { margin-bottom: 5px; }
+.radar-spread h2 { font-size: 21px; }
+.radar-note { margin: 0; }
+.radar-comparisons { margin: 14px 0 11px; }
+.radar-comparisons > div {
+  display: grid;
+  grid-template-columns: minmax(145px, 215px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 20px;
+  min-height: 48px;
+  border-top: 1px solid var(--border);
+}
+.radar-comparisons dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, auto);
+  align-items: center;
+  gap: 14px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.radar-track { position: relative; display: block; height: 10px; background: var(--secondary); border-radius: 99px; }
+.radar-track::after { content: ""; position: absolute; inset: -3px auto -3px 50%; border-inline-start: 1px solid var(--muted-foreground); }
+.radar-track span {
+  position: absolute;
+  inset: 1px auto 1px 50%;
+  width: var(--spread-width, 0%);
+  background: currentColor;
+  border-radius: 99px;
+}
+.radar-comparisons [data-direction="down"] .radar-track span { inset-inline: auto 50%; }
+.radar-comparisons [data-direction="up"] dd { color: var(--brand); }
+.radar-comparisons [data-direction="down"] dd { color: var(--destructive); }
+
+@media (max-width: 720px) {
+  .radar-sources { grid-template-columns: 1fr; }
+  .radar-sources > div + div { border-inline-start: 0; border-top: 1px solid var(--border); }
+  .radar-sources [data-price] { font-size: 28px; }
+}
+@media (max-width: 530px) {
+  .radar-toolbar, .radar-sources > div, .radar-spread { padding-inline: 14px; }
+  .radar-comparisons > div { grid-template-columns: 1fr; padding-block: 10px; }
+  .radar-actions > button { padding-inline: 12px; }
+}

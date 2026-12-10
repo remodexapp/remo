@@ -1,0 +1,42 @@
+name: Local regression checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
+        with:
+          version: stable
+      - name: Install the pinned Solidity compiler and compile
+        working-directory: protocol
+        run: forge build
+      - name: Test contracts offline
+        working-directory: protocol
+        run: forge test --offline
+      - name: Test local execution and services
+        run: node --test --test-concurrency=2 tools/*.test.mjs
+      - name: Package the site and agent kit
+        run: python3 tools/package_site.py

@@ -1,0 +1,74 @@
+#sidebar nav { display: grid; gap: 6px; }
+#sidebar .nav-section { min-width: 0; }
+#sidebar .nav-parent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--folio-radius-control);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.45;
+  text-align: start;
+}
+#sidebar .nav-label { min-width: 0; }
+#sidebar .nav-parent .nav-label { flex: 1; }
+#sidebar .nav-parent:hover { background: #18221e; color: var(--foreground); }
+#sidebar .nav-parent[data-active] { color: var(--foreground); }
+#sidebar .nav-parent[data-active] > .folio-icon { color: var(--brand); }
+#sidebar .nav-chevron { width: 14px; height: 14px; color: var(--muted-foreground); }
+#sidebar .nav-parent[aria-expanded="true"] .nav-chevron { transform: rotate(90deg); }
+#sidebar .nav-children {
+  display: grid;
+  gap: 3px;
+  margin: 3px 0 8px 18px;
+  padding: 0 0 0 6px;
+  list-style: none;
+}
+#sidebar .nav-children a { gap: 9px; min-height: 40px; padding: 8px 10px; font-size: 13px; }
+#sidebar .nav-children .folio-icon { width: 21px; height: 21px; }
+#sidebar .nav-archive { margin-top: 18px; }
+/* Legacy operations are navigated through the sidebar, using their existing controllers. */
+#legacy-tabs { display: none; }
+#sidebar .nav-parent:focus-visible { outline-offset: -2px; }
+.desk-content > #private-controls { margin-top: 24px; }
+
+.folio-icon[data-glyph="schedule"] {
+  --body-pose: translateY(-1px);
+  --detail-pose: rotate(35deg);
+  --detail-pivot: 17px 16px;
+}
+.folio-icon[data-glyph="schedule"] use:last-child { fill: var(--sidebar); }
+.folio-icon[data-glyph="batch"] {
+  --body-pose: translate(-1.5px, -1.5px);
+  --detail-pose: translate(1px, 1.5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #sidebar .nav-chevron { transition: transform 180ms cubic-bezier(.22,.78,.24,1); }
+  #sidebar .nav-children:not([hidden]) { animation: folio-nav-open 180ms cubic-bezier(.22,.78,.24,1); }
+  @keyframes folio-nav-open {
+    from { opacity: .5; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Distinct functions share the existing rounded line weight and two-layer motion. */
+.folio-icon[data-glyph="spread-radar"] { --detail-pose: rotate(75deg); --detail-pivot: 12px 12px; }
+.folio-icon[data-glyph="trade-arrows"] { --body-pose: translateX(-3px); --detail-pose: translateX(3px); }
+.folio-icon[data-glyph="holdings-pie"] { --body-pose: rotate(-9deg); --detail-pose: rotate(26deg); }
+.folio-icon[data-glyph="order-list"] { --body-pose: translateY(-1px) rotate(-6deg); --detail-pose: translateY(3px) scaleX(.6); }
+.folio-icon[data-glyph="withdrawal"] { --body-pose: translateY(-1px) rotate(-5deg); --detail-pose: translateY(3.5px); }
+.folio-icon[data-glyph="agent-key"] { --body-pose: rotate(-18deg); --detail-pose: rotate(-18deg); --detail-pivot: 12px 12px; }
+.folio-icon[data-glyph="instruction-list"] { --body-pose: translateX(3px); --detail-pose: translateY(-2px); }
+.folio-icon[data-glyph="order-book"] { --body-pose: rotate(-6deg); --detail-pose: rotate(-6deg) scaleX(.45); }
+.folio-icon[data-glyph="settlement-bank"] { --body-pose: translateY(-1.5px); --detail-pose: translateY(1px) scaleY(.55); --detail-pivot: 12px 18px; }
+
+/* Both navigation levels replay their layer motion on hover, press and selection.
+   A shared controller avoids selected-link CSS suppressing subsequent hovers. */
+#sidebar nav .folio-icon use { animation: none; }

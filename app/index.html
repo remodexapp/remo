@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060b0e"><title>Overview · REMO · Elysium</title>
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/assets/remo-icon.png?v=cb8b3d0200fd"><link rel="stylesheet" href="/assets/layout.css?v=ae111a61f76f"><link rel="stylesheet" href="/assets/folio-palette.css?v=add7f57d08bf"><link rel="stylesheet" href="/assets/folio-interface.css?v=d501f6a8658e">
+  <link rel="stylesheet" href="./app.css?v=82b05777fb99">
+  <link rel="stylesheet" href="/assets/desk-forms.css?v=7806d8a8c2e4">
+  <link rel="stylesheet" href="/assets/stock-directory.css?v=f8c3db90db05">
+  <link rel="stylesheet" href="/assets/detail-panel.css?v=aff33b9b3870">
+  <link rel="stylesheet" href="/assets/transaction-activity.css?v=534ab12c1516">
+  <link rel="stylesheet" href="/assets/wallet-session.css?v=a98ffe721bf6">
+  <link rel="stylesheet" href="/assets/ticket-quote.css?v=f62fca4e4f1d">
+  <link rel="stylesheet" href="/assets/desk-heading.css?v=7da2f734631c">
+  <link rel="stylesheet" href="/assets/desk-account.css?v=31580dbe332d">
+  <link rel="stylesheet" href="/assets/app-theme.css?v=7c8469d300ae">
+  <link rel="stylesheet" href="/assets/app-navigation.css?v=95de449308c1">
+  <link rel="stylesheet" href="/assets/title-motion.css?v=e4fda2e32ad1">
+  <link rel="stylesheet" href="/assets/stock-picker.css?v=276e8e28a0f2">
+  <link rel="stylesheet" href="/assets/spread-radar.css?v=ec0e08b34deb">
+  <link rel="stylesheet" href="/assets/radar-benefits.css?v=a3639847f49d">
+  <script type="importmap">{"imports":{"./docs.js":"./docs.js?v=8fb5083d89b3","./settlement-reference.js":"./settlement-reference.js?v=df25d8550574","./spread-radar.js":"./spread-radar.js?v=c829fd759ed1","./agent-pairing.js":"./agent-pairing.js?v=b87c0d451fec","/assets/brands/sources.json":"/assets/brands/sources.json?v=70783d0c9569","./network.js":"./network.js?v=f8fe16b2b786","./workspace.js":"./workspace.js?v=4c81b6d7d482","./order-desk.js":"./order-desk.js?v=806aa5e1357e","./strategies.js":"./strategies.js?v=fd139301a0c7","./order-bridge.js":"./order-bridge.js?v=fdaf5fb30297","./holder-utility.js":"./holder-utility.js?v=89506c4a126d","./private-risk.js":"./private-risk.js?v=078ff4823370","./wallet-session.js":"./wallet-session.js?v=2fc673b74767","./transaction-activity.js":"./transaction-activity.js?v=673737e99e07","./market.js":"./market.js?v=9081e7f5bf07","./stock-directory.js":"./stock-directory.js?v=a15dd7b4763e","./stock-history.js":"./stock-history.js?v=f45904041a31","./detail-panel.js":"./detail-panel.js?v=efea200b8c4d","./personal-history.js":"./personal-history.js?v=4eec99df8a03","./legacy-history.js":"./legacy-history.js?v=e5a3ec0e47bf","./app.js":"./app.js?v=308d2a8f35ce","./private.js":"./private.js?v=904f4a26c763","./stock-picker.js":"./stock-picker.js?v=35f67d29d742","./folio-picker.js":"./folio-picker.js?v=f98694985d72","./holder-status.js":"./holder-status.js?v=36aa1794920d","./radar-benefits.js":"./radar-benefits.js?v=a7c093399e42","./underlying-quotes.js":"./underlying-quotes.js?v=92a6f915082a","./private-hub-scope.js":"./private-hub-scope.js?v=3d35f8fc7616","./automation.js":"./automation.js?v=d86dff72e01f","./chain-config.js":"./chain-config.js?v=9fc7de4db40a","./market-activity.js":"./market-activity.js?v=2b0898ed6127","./usdc-conversion.js":"./usdc-conversion.js?v=08ac8f8636c7","./market-activity-core.js":"./market-activity-core.js?v=f7ad95396e93","./tradingview-symbols.js":"./tradingview-symbols.js?v=376b3b2ca1fb","./stock-logos.js":"./stock-logos.js?v=f41fe47bfb74","./elysium-reference.js":"./elysium-reference.js?v=c65e3000615f","./order-receipt.js":"./order-receipt.js?v=51c4887069ab","./private-market-config.js":"./private-market-config.js?v=c9e9fe2468ee","./stock-metadata.js":"./stock-metadata.js?v=11dbe6f97a2e","./reference-ready.js":"./reference-ready.js?v=bf84fed73997"}}</script>
+  <script type="module" src="./workspace.js?v=4c81b6d7d482"></script><script type="module" src="./app.js?v=308d2a8f35ce"></script>
+  <link rel="stylesheet" href="/assets/scrollbars.css?v=b672e41bb1cd">
+<link rel="stylesheet" href="/assets/clyve-brand.css?v=a42f7c2b25f8">
+</head>
+<body data-theme="dark">
+  <div class="shell">
+    <aside id="sidebar">
+      <a class="brand" href="/" aria-label="REMO home"><span class="clyve-brand-mark" aria-hidden="true"></span><span>REMO</span></a>
+      <nav aria-label="Workspace"></nav>
+      <a class="sidebar-docs" data-section="docs" href="#docs"><svg class="folio-icon" data-glyph="document" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg?v=261d06e0ee1d#document"/><use href="/assets/workspace.svg?v=261d06e0ee1d#document-detail"/></svg><span class="nav-label">Docs</span></a>
+    </aside>
+    <button id="backdrop" aria-label="Close navigation" hidden></button>
+    <main>
+      <header class="app-header">
+        <button type="button" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg class="folio-icon" data-glyph="panel" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#panel"/><use href="/assets/workspace.svg#panel-detail"/></svg></button>
+        <div class="breadcrumbs"><span class="crumb">Workspace</span><span class="crumb" aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+        <div class="header-actions"><a class="secondary mobile-workspace-link" id="mobile-workspace-link" href="#trade">Trade</a><button class="secondary" type="button" id="agent-toggle" aria-label="Trading agent" aria-haspopup="dialog"><svg class="folio-icon" data-glyph="agent-key" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#agent-key"/><use href="/assets/workspace.svg#agent-key-detail"/></svg><span>Trading agent</span></button><button class="primary wallet-button" type="button" id="wallet" aria-haspopup="dialog"><span data-wallet-label>Connect wallet</span></button></div>
+      </header>
+      <div class="content">
+        <section id="desk-screen" class="desk-content" aria-labelledby="desk-heading" hidden>
+<section class="workspace-banner workspace-banner--desk" data-title-scene="trade" aria-labelledby="desk-heading" aria-describedby="desk-description">
+  <div class="banner-copy">
+    <div aria-live="polite" aria-atomic="true">
+      <h1 id="desk-heading" tabindex="-1">Place a limit order</h1>
+      <p id="desk-description" class="banner-description">Set the most you’ll pay per lot when buying, or the least you’ll accept when selling.</p>
+    </div>
+  </div>
+</section>
+<div id="desk-operation"></div>
+<template id="desk-operation-template">
+<p id="state" class="status" role="status" aria-live="polite">Loading market…</p>
+<button class="secondary" type="button" id="desk-switch-network" hidden>Switch network</button>
+<fieldset id="private-controls" disabled>
+<div id="trade-desk">
+  <div class="order-workspace">
+    <section class="box trade-box desk-entry"><h2>Limit order</h2>
+      <form id="ticket" class="desk-form">
+        <div id="desk-market-field" class="desk-market-field">
+          <div id="selected-stock" class="market-stock-identity" aria-live="polite">Loading markets…</div>
+          <button type="button" id="change-stock" class="secondary" aria-haspopup="dialog" disabled>Change stock</button>
+        </div>
+        <fieldset class="desk-choice">
+          <legend>Order side</legend>
+          <div class="desk-segments">
+            <label><input name="side" type="radio" value="buy" checked><span>Buy</span></label>
+            <label><input name="side" type="radio" value="sell"><span>Sell</span></label>
+          </div>
+        </fieldset>
+        <div class="desk-field-row">
+          <label>Quantity<span class="desk-input"><input id="ticket-lots" name="lots" type="text" inputmode="numeric" placeholder="0" required autocomplete="off"><span class="desk-unit">lots</span></span></label>
+          <label>Limit price per lot<span class="desk-input"><input id="ticket-price" name="price" type="text" inputmode="decimal" placeholder="0.00" required autocomplete="off" aria-describedby="reference-difference"><span class="desk-unit" translate="no">USDC</span></span></label>
+          <button class="receipt-copy" type="button" id="use-reference" disabled>Use reference price</button>
+        </div>
+        <div id="venue-price" class="desk-quote desk-reference">
+          <p id="quote-status" class="quote-status" role="status">Checking on-chain reference price…</p>
+          <p id="quote-details" hidden><span id="quote-label" class="quote-label">Reference price</span> <span class="quote-value"><strong id="quote-number" class="quote-number"></strong> <span class="quote-unit">USDC</span></span></p>
+          <p id="quote-updated" class="quote-status" hidden><span>Stock updated <time id="quote-stock-time"></time></span><span>USDC updated <time id="quote-cash-time"></time></span></p>
+        </div>
+        <div class="desk-preview">
+          <h3>Order preview</h3>
+          <div class="ticket-value"><label for="ticket-value">Value at limit</label><output id="ticket-value" for="ticket-lots ticket-price">—</output></div>
+          <output id="reference-difference" for="ticket-price" hidden></output>
+          <p class="subtle" id="ticket-holder" role="status">Fee tier preview. Fees are not charged yet.</p>
+        </div>
+        <button class="primary" id="send-order" disabled>Send buy order</button>
+      </form>
+      <p class="status" id="ticket-state" role="status"></p>
+      <div id="pending-order" hidden>
+        <p class="subtle" id="pending-summary"></p>
+        <button class="secondary" type="button" id="restore-order">Restore previous order</button>
+        <button class="receipt-copy" type="button" id="separate-order">Start a separate order</button>
+      </div>
+    </section>
+    <section class="box trade-box desk-agent"><h2>Trading agent</h2>
+      <p class="status" id="bridge-state" role="status">Agent disconnected</p>
+      <dl id="bridge-details" class="details"></dl>
+      <form id="pairing">
+        <label>Pairing code<input id="pair-code" type="password" spellcheck="false" autocomplete="off" required></label>
+        <button id="pair-agent" class="secondary">Connect agent</button>
+      </form>
+      <details id="bridge-help"><summary>Start your agent</summary>
+        <p><a class="receipt-copy" href="./agent-kit.zip" download>Download the agent tools</a> and extract the ZIP. From its folder, run this command and paste the pairing code above.</p>
+        <code>node tools/agent_bridge.mjs --origin https://remodex.app</code>
+      </details>
+      <p class="agent-guide-link"><a class="docs-inline-link" href="#docs/agent">Read the Agent guide</a></p>
+      <button class="secondary" type="button" id="setup-agent" hidden>Open account settings</button>
+      <button class="secondary" type="button" id="bind-agent" hidden>Bind to this account</button>
+      <button class="receipt-copy" type="button" id="disconnect-agent" hidden>Disconnect agent</button>
+    </section>
+  </div>
+  <section class="box trade-box order-activity"><div class="section-head"><h2>Order activity</h2>
+    <button class="receipt-copy" id="history-refresh" type="button" disabled>Refresh</button></div>
+    <div id="order-list"></div><p class="status" id="history-state" role="status"></p>
+    <button class="secondary" type="button" id="more-orders" hidden>Load earlier orders</button>
+  </section>
+</div>
+<div id="strategies-desk" hidden>
+  <div class="strategy-workspace">
+    <section class="box trade-box desk-entry">
+      <h2>Daily limit order</h2>
+      <form id="strategy-form" class="desk-form">
+        <fieldset class="desk-choice">
+          <legend>Order side</legend>
+          <div class="desk-segments">
+            <label><input name="side" type="radio" value="buy" checked><span>Buy</span></label>
+            <label><input name="side" type="radio" value="sell"><span>Sell</span></label>
+          </div>
+        </fieldset>
+        <div class="desk-field-row">
+          <label>Daily quantity<span class="desk-input"><input id="strategy-lots" name="lots" type="text" inputmode="numeric" placeholder="0" required autocomplete="off"><span class="desk-unit">lots</span></span></label>
+          <label>Limit price per lot<span class="desk-input"><input id="strategy-price" name="price" type="text" inputmode="decimal" placeholder="0.00" required autocomplete="off"><span class="desk-unit" translate="no">USDC</span></span></label>
+        </div>
+        <div class="desk-schedule">
+          <h3>Schedule</h3>
+          <div class="desk-field-row">
+            <label>Duration<span class="desk-input"><input name="days" type="number" min="1" max="365" step="1" placeholder="1–365" required><span class="desk-unit">days</span></span></label>
+            <fieldset class="desk-choice">
+              <legend>First order</legend>
+              <div class="desk-segments">
+                <label><input name="when" type="radio" value="now" checked><span>Now</span></label>
+                <label><input name="when" type="radio" value="scheduled"><span>Schedule</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <label id="strategy-time" hidden>Start time (UTC)<input name="start" type="datetime-local" step="1" disabled></label>
+          <p class="subtle">Keep your agent running for one order every 24 hours. It skips orders over five minutes late.</p>
+        </div>
+        <div class="desk-preview">
+          <h3>Order preview</h3>
+          <div class="ticket-value"><label for="strategy-value">Daily value at limit</label><output id="strategy-value" for="strategy-lots strategy-price">—</output></div>
+          <p id="strategy-plan-preview" hidden></p>
+        </div>
+        <button class="primary" id="strategy-start" disabled>Start strategy</button>
+      </form>
+      <p class="status" id="strategy-message" role="status"></p>
+      <button class="receipt-copy" type="button" id="strategy-connect">Connect trading agent</button>
+    </section>
+    <section class="box trade-box">
+      <div class="section-head"><h2>Your strategies</h2><button class="receipt-copy" type="button" id="strategy-refresh" disabled>Refresh</button></div>
+      <div id="strategy-list"></div><p class="status" id="strategy-history" role="status"></p>
+      <a href="./agent-kit.zip" id="strategy-update" class="receipt-copy" download hidden>Download updated agent</a>
+    </section>
+  </div>
+</div>
+<div id="account-desk" hidden>
+<div class="box trade-box holder-benefits" id="holder-benefits">
+  <h2>Holder benefits</h2>
+  <p class="subtle">Token contract · <span class="holder-contract" id="account-holder-contract" role="status">Checking launch status…</span></p>
+  <p class="subtle" id="holder-status" role="status">Checking fee tier…</p>
+  <dl class="details" id="holder-details"></dl>
+  <p class="subtle"><a class="docs-inline-link" href="#docs/holder-benefits">Read the holder benefits guide</a></p>
+</div>
+<div class="box trade-box account-access"><h2>Open an existing account</h2>
+<form class="account-lookup" id="open-account">
+  <label>Trading account address<input name="address" required placeholder="0x…" spellcheck="false" autocomplete="off"></label>
+  <button class="secondary">Open account</button>
+</form>
+<dl class="details" id="account-state"></dl></div>
+<div class="box trade-box"><h2 id="policy-heading">Create an account</h2>
+<form id="policy" class="account-policy">
+  <label>Agent address<input name="agent" required placeholder="0x…" spellcheck="false" autocomplete="off"></label>
+  <fieldset class="policy-group"><legend>Order limits</legend>
+    <div class="policy-limits">
+      <label>Per order<span class="desk-input"><input name="per" inputmode="decimal" required aria-label="Per order in USDC" placeholder="0.00"><span class="desk-unit" translate="no">USDC</span></span></label>
+      <label>Per UTC day<span class="desk-input"><input name="daily" inputmode="decimal" required aria-label="Per UTC day in USDC" placeholder="0.00"><span class="desk-unit" translate="no">USDC</span></span></label>
+      <label>Lifetime<span class="desk-input"><input name="total" inputmode="decimal" required aria-label="Lifetime limit in USDC" placeholder="0.00"><span class="desk-unit" translate="no">USDC</span></span></label>
+    </div>
+  </fieldset>
+  <fieldset class="policy-group"><legend>When to stop</legend>
+    <div class="policy-stops">
+      <label>Pause buys at drawdown<span class="desk-input"><input name="drawdown" inputmode="decimal" required aria-label="Pause buys at drawdown percentage" placeholder="0"><span class="desk-unit">%</span></span></label>
+      <label>Expiry (local time)<input type="datetime-local" name="expiry" required></label>
+    </div>
+  </fieldset>
+  <div class="policy-actions">
+    <button class="primary" id="save-policy">Create account</button>
+    <button class="receipt-copy" type="button" id="back-to-ticket">Return to trading</button>
+  </div>
+</form>
+<p class="subtle" id="policy-delay" hidden>Tighter limits apply immediately. Higher limits and agent changes take 24 hours.</p>
+<button type="button" id="revoke-private" class="secondary" hidden>Revoke agent</button> <button type="button" id="activate-private" class="secondary" hidden>Activate scheduled limits</button></div>
+<div id="private-funds" class="box trade-box" hidden><h2>Funds</h2>
+  <form class="fields" id="move-funds">
+    <fieldset class="fund-direction wide"><legend class="fund-sr-label">Transfer type</legend><div class="desk-segments">
+      <label><input type="radio" name="action" value="deposit" checked><span>Deposit</span></label>
+      <label><input type="radio" name="action" value="withdraw"><span>Withdraw</span></label>
+    </div></fieldset>
+    <label>Asset<select name="asset"><option value="cash">USDC</option><option value="stock" id="stock-label"></option></select></label>
+    <label>Amount<span class="desk-input"><input name="amount" inputmode="decimal" required placeholder="0.00"><span class="desk-unit" id="fund-unit" translate="no">USDC</span></span></label>
+    <button class="primary wide" id="confirm-funds">Confirm deposit in wallet</button>
+  </form>
+</div>
+</div>
+<section id="receipts-desk" aria-label="Receipt lookup" class="box trade-box" hidden>
+  <form class="account-lookup" id="lookup"><label>Settlement transaction hash<input name="hash" required placeholder="0x…" spellcheck="false" autocomplete="off"></label><button class="secondary">Find receipt</button></form>
+  <dl class="details" id="result"></dl>
+</section>
+</fieldset>
+</template>
+        </section>
+
+        <section id="docs" class="docs-layout" aria-labelledby="docs-heading" hidden>
+          <header class="docs-header">
+            <h1 id="docs-heading">Documentation</h1><p class="subtle" role="status">REMO on Elysium · deployed contracts and public trading services at remodex.app.</p>
+            <p>Learn how to use REMO, from finding a market and authorizing an agent to verifying a fill on Elysium.</p>
+          </header>
+          <aside class="docs-sidebar">
+            <p class="docs-toc-label" aria-hidden="true">On this page</p>
+            <details class="docs-contents" open>
+              <summary>On this page</summary>
+              <nav aria-label="Documentation chapters"><ol></ol></nav>
+            </details>
+          </aside>
+          <div class="docs-articles">
+            <article id="docs/start" aria-labelledby="docs-start-heading">
+              <h2 id="docs-start-heading">Getting started</h2>
+              <p>REMO is a private execution layer for supported stock tokens. In the workspace, you can research prices, authorize a local trading agent, and verify orders settled against USDC. <a href="#overview">Overview</a> shows the latest block, catalog size and number of tradable pairs, along with shortcuts to trading and account controls.</p>
+              <p>This edition uses Elysium (chain 99901), HYPE for gas and USDC for stock orders. Its reviewed initial catalog has 18 distinct token markets from xStocks and EQX, covering 13 underlying equities or ETFs. It has its own accounts, balances, agent sessions and token binding. Only the exact Elysium token contracts listed in Markets can fund the corresponding trading account.</p>
+              <ol>
+                <li><a href="#docs/wallet">Connect your wallet</a> and confirm your sign-in.</li>
+                <li><a href="#docs/pairing">Start and pair the agent</a> on the same computer as the browser.</li>
+                <li>Choose a supported stock in <a href="#account">Account &amp; limits</a>, open or create an account, authorize the agent address and deposit the asset you need.</li>
+                <li>In <a href="#trade">Trade</a>, select the same stock, bind the agent to the account, and review the limit order before sending it.</li>
+                <li>Use <a href="#docs/order-activity">Order activity</a> to inspect the admission decision and, when available, verify the settlement.</li>
+              </ol>
+            </article>
+            <article id="docs/wallet" aria-labelledby="docs-wallet-heading">
+              <h2 id="docs-wallet-heading">Wallet and network</h2>
+              <p>Open <strong>Connect wallet</strong> in the header. <strong>Detected wallets</strong> lists wallets available in the current browser. <strong>Recommended wallets</strong> provides installation options. Select an account and confirm the sign-in signature in your wallet. The signature proves you control the address. Deposits, withdrawals and policy changes require their own wallet confirmations.</p>
+              <p>Select Elysium when the workspace prompts you to switch networks. Click the connected wallet address to check the network, copy the full address, change wallet or disconnect. If you switch accounts in the wallet, sign in again with the address that owns the trading account.</p>
+            </article>
+            <article id="docs/markets" aria-labelledby="docs-markets-heading">
+              <h2 id="docs-markets-heading">Stock prices and watchlist</h2>
+              <p>In <a href="#markets">Markets</a>, search by symbol or company name. Sort by symbol, top gainers or top losers. Star a stock to save it to the browser’s watchlist and switch to <strong>Watchlist</strong> to see your saved names.</p>
+              <p>Where a verified USD listing is available, the stock price table shows the underlying equity or ETF, its day change and quote time in Eastern Time. A missing underlying quote stays blank; it does not block a valid token-market reference. Check the quote source and timestamp. Saved or older quotes can remain visible when a provider is between updates.</p>
+              <p>The catalog also lists stocks for research. A row with <strong>Trade</strong> opens the corresponding REMO order form. The stock picker in the trading workspace provides <strong>All stocks</strong>, <strong>Watchlist</strong> and <strong>Recent</strong> views.</p>
+              <p>The first reviewed release includes the following 18 markets. Six use wrapped xStocks with 18 decimal places; twelve use EQX tokens with 8 decimal places. Each order lot is one whole token of the selected market, and deposits follow that token’s precision. One token must not be assumed to equal one underlying share.</p>
+              <div class="table-wrap"><table aria-label="Reviewed Elysium stock-token markets"><thead><tr><th scope="col">Market code</th><th scope="col">Token symbol</th><th scope="col">Instrument</th><th scope="col">Issuer</th></tr></thead><tbody><tr><td><code>NVDA</code></td><td><code>wNVDAx</code></td><td>NVIDIA (wrapped xStock)</td><td>xStocks</td></tr><tr><td><code>SPY</code></td><td><code>wSPYx</code></td><td>SPDR S&amp;P 500 (wrapped xStock)</td><td>xStocks</td></tr><tr><td><code>QQQ</code></td><td><code>wQQQx</code></td><td>Invesco QQQ (wrapped xStock)</td><td>xStocks</td></tr><tr><td><code>SKHY</code></td><td><code>wSKHYx</code></td><td>SK hynix (wrapped xStock)</td><td>xStocks</td></tr><tr><td><code>MU</code></td><td><code>wMUx</code></td><td>Micron Technology (wrapped xStock)</td><td>xStocks</td></tr><tr><td><code>ANT</code></td><td><code>wANTx</code></td><td>Anthropic (wrapped xStock)</td><td>xStocks</td></tr><tr><td><code>EQQQQ</code></td><td><code>EQQQQ</code></td><td>QQQ (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQSPY</code></td><td><code>EQSPY</code></td><td>SPY (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQNVDA</code></td><td><code>EQNVDA</code></td><td>NVDA (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQTSLA</code></td><td><code>EQTSLA</code></td><td>TSLA (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQAAPL</code></td><td><code>EQAAPL</code></td><td>AAPL (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQGOOG</code></td><td><code>EQGOOG</code></td><td>GOOGL (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQMETA</code></td><td><code>EQMETA</code></td><td>META (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQMSFT</code></td><td><code>EQMSFT</code></td><td>MSFT (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQAMZN</code></td><td><code>EQAMZN</code></td><td>AMZN (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQMU</code></td><td><code>EQMU</code></td><td>MU (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQSPCX</code></td><td><code>EQSPCX</code></td><td>SPCX (EQX tokenized)</td><td>EQX</td></tr><tr><td><code>EQANT</code></td><td><code>EQANT</code></td><td>ANT (EQX tokenized)</td><td>EQX</td></tr></tbody></table></div>
+              <p>Market codes distinguish issuers: <code>NVDA</code> and <code>EQNVDA</code> are different tokens, contracts, order books and settlement references. A shared underlying share quote is informational and does not combine their balances or liquidity. Verify the exact token contract, issuer terms and eligibility before funding an account. See the <a href="https://docs.eqxlabs.io/developers/token-registry" target="_blank" rel="noopener noreferrer">EQX token registry</a> and <a href="https://xstocks.com/" target="_blank" rel="noopener noreferrer">xStocks issuer information</a>.</p>
+              <p>These 18 markets are registered in the deployed REMO settlement Hub, with separate stock configurations and operator scopes. Listing a token does not fund a pool or connect an external order book. A batch needs compatible funded buy and sell orders and a fresh delivered reference to fill. Unlinked Core tokens and assets without a deployed Elysium counterpart are excluded.</p>
+            </article>
+            <article id="docs/stock-details" aria-labelledby="docs-stock-details-heading">
+              <h2 id="docs-stock-details-heading">Stock details and market activity</h2>
+              <p>Select a company in Markets to open its detail panel. Where available, the panel shows its underlying quote, daily change, interactive TradingView chart, settlement reference and delivered on-chain price observations. You can copy its token contract address or open it in the Elysium explorer from the same panel.</p>
+              <p>Switch to <strong>REMO trades</strong> to see reported activity from REMO markets. Use <strong>Your orders</strong> to check activity attributed to your own signed-in wallet.</p>
+            </article>
+            <article id="docs/radar" aria-labelledby="docs-radar-heading">
+              <h2 id="docs-radar-heading">Spread Radar</h2>
+              <p>Open <a href="#radar">Spread Radar</a>, choose a stock and use <strong>Refresh</strong> to check the available sources.</p>
+              <dl>
+                <dt>Underlying share quote</dt><dd>The underlying stock’s last available USD quote, with its source and timestamp.</dd>
+                <dt>REMO last fill</dt><dd>The latest confirmed trade found for the selected REMO market. Until a fill is recorded, this value stays blank.</dd>
+                <dt>Settlement reference</dt><dd>The contract reference is the HyperCore spot price of the corresponding wrapped stock token, quoted directly in USDC. A relay on HyperEVM delivers observations through the canonical Elysium Inbox. This imports reference prices, not HyperCore liquidity; REMO matches orders submitted to its own market. A compatible funded counter-order is required for a fill. This is a token market price, which can differ from the underlying share price. Settlement rejects stale observations. The timestamp records when HyperEVM observed the current HyperCore state; it is not the last trade time. One lot represents one whole wrapped token, whose underlying share ratio can change.</dd>
+              </dl>
+              <p>The spread is the percentage difference versus the underlying quote after conversion to a common currency. Positive values show a premium and negative values show a discount. Compare the timestamps before interpreting a spread. Each comparison needs both prices and the applicable USDC conversion. CoinGecko supplies the informational USDC/USD conversion; it never determines the contract settlement price. Missing or expired conversion data hides the spread rather than assuming one USDC equals one dollar. See <a href="#docs/services">settlement services and availability</a> for price delivery and recovery.</p>
+            </article>
+            <article id="docs/portfolio" aria-labelledby="docs-portfolio-heading">
+              <h2 id="docs-portfolio-heading">Portfolio balances</h2>
+              <p>ELY stock tokens and USDC use a bridge gateway and upgradeable token beacon. The settlement contract pins the reviewed asset mappings, token code and beacon implementation. An unexpected implementation change blocks deposits and settlement. Owner withdrawals do not require a fresh price, but still depend on the token transfer rules and escrow solvency. The token issuer, bridge and upstream market remain separate dependencies.</p>
+              <p>In <a href="#portfolio">Portfolio</a>, enter a wallet address and use <strong>Look up</strong> to view its USDC and stock token balances at the reported block. For funds already deposited into a trading account, open the matching stock and account under <a href="#account">Account &amp; limits</a>.</p>
+            </article>
+            <article id="docs/agent" aria-labelledby="docs-agent-heading">
+              <h2 id="docs-agent-heading">Trading agent</h2>
+              <p>The REMO agent runs on your computer. It uses a separate trading key to sign EIP-712 limit orders, submits them to the market operator and runs the daily strategies you create. The agent’s binding and your on-chain policy define the account, stock, limits and expiry it can use. Your wallet controls policy, funding and withdrawals.</p>
+              <h3>Pairing, binding and revocation</h3>
+              <dl>
+                <dt>Pair the browser</dt><dd>The temporary pairing code connects the browser to the local agent. Restarting the agent prints a new code. Keep the code private.</dd>
+                <dt>Bind an account</dt><dd>After your wallet confirms the policy, bind the agent to the selected trading account in <strong>Trade</strong>. Bind the current policy again if its version changes.</dd>
+                <dt>Remove trading authority</dt><dd><strong>Disconnect browser</strong> clears the browser pairing. <strong>Revoke agent</strong> in Account &amp; limits invalidates the current on-chain authorization, including outstanding signatures under that policy.</dd>
+              </dl>
+              <p>Use the <a href="#docs/pairing">installation and pairing steps</a> to get started, and see <a href="#docs/limits">risk limits</a> for the policy controls.</p>
+            </article>
+            <article id="docs/pairing" aria-labelledby="docs-pairing-heading">
+              <h2 id="docs-pairing-heading">Install and pair the agent</h2>
+              <ol>
+                <li>On the computer you use to trade, install Node.js 22.13 or newer, <a href="./agent-kit.zip" download>download the Agent kit</a> and extract it.</li>
+                <li>Open a terminal in the extracted folder and run this command.
+                  <pre><code>node tools/agent_bridge.mjs --origin https://remodex.app</code></pre>
+                  <p>This command allows only the official site at <code>https://remodex.app</code>. For the local preview, use <code>--origin http://127.0.0.1:49273</code> instead.</p>
+                </li>
+                <li>Keep the terminal running. Open <strong>Trading agent</strong> beside the wallet button, paste the code printed by the agent, and choose <strong>Connect agent</strong>.</li>
+                <li>Copy the agent address shown in <a href="#trade">Trade</a> and use that address in <a href="#account">Account &amp; limits</a>. Once authorized, select <strong>Bind to this account</strong> in Trade for the same stock.</li>
+              </ol>
+              <p>The kit also includes command-line instructions in <code>tools/private_agent.md</code> for users who want to sign, submit or look up orders without the browser.</p>
+            </article>
+            <article id="docs/account" aria-labelledby="docs-account-heading">
+              <h2 id="docs-account-heading">Trading accounts and funding</h2>
+              <p>Choose the stock in <a href="#account">Account &amp; limits</a>. Use <strong>Open account</strong> with your existing account address, or create an account with the intended agent and policy. Record the account address so you can open it again. Each trading account is scoped to a market.</p>
+              <p>Prepare HYPE for gas, bridged USDC for buys, or the exact supported wrapped stock token for sells in your own Elysium wallet. HyperEVM and Elysium use the same wallet address but different balances. Use the <a href="https://elysium.kinetiq.xyz/bridge" target="_blank" rel="noopener noreferrer">official Elysium bridge</a> and verify the token contract against Markets. An underlying share, an issuer token and its bridged representation are different assets. EQX and xStocks have separate issuer terms, backing arrangements and eligibility restrictions. REMO does not swap or bridge assets automatically. Withdrawing from a trading account returns assets to your Elysium wallet; moving them to another chain is a separate bridge operation with its own delays.</p>
+              <p>Under <strong>Funds</strong>, deposit USDC for buys or the stock token for sells. The wallet may ask for a token approval before the deposit. To reclaim available funds, select <strong>Withdraw</strong>, choose the asset, and confirm the withdrawal to your wallet.</p>
+              <p>The wallet address and trading account address serve different purposes. The wallet is the owner and controls the account. The trading account is the address used to hold funds and apply policy for that market.</p>
+            </article>
+            <article id="docs/limits" aria-labelledby="docs-limits-heading">
+              <h2 id="docs-limits-heading">Risk limits and agent access</h2>
+              <p>Set the maximum notional amount per order, per UTC day and for the lifetime of the policy. Choose the authorization expiry and the drawdown threshold at which buys pause. Check the market, agent address and each limit in your wallet before confirming.</p>
+              <p>Tighter limits can take effect immediately. Higher limits and changing the agent have a 24-hour delay. After that delay, use <strong>Activate scheduled limits</strong> and confirm in your wallet. When the policy version changes, bind the current version again before placing new orders.</p>
+              <p>Choose <strong>Revoke agent</strong> to invalidate the current authorization. The owner can still manage funds in the account. A local pause in Strategies or disconnecting the browser leaves the on-chain authorization in place.</p>
+            </article>
+            <article id="docs/holder-benefits" aria-labelledby="docs-holder-benefits-heading">
+              <h2 id="docs-holder-benefits-heading">Holder benefits</h2>
+              <p>The holder tiers below unlock Radar tools after the REMO token launches and its contract is verified and bound. All wallets stay on Base until then. Trading fee discounts remain planned for the next release. All tiers use the same order admission rules and owner-defined risk limits.</p>
+              <p>The REMO token has not launched or been bound. Every five seconds, the watcher checks the reviewed Elysium HYPE launch factory for the configured issuer <a href="https://elyscan.live/address/0x7F7f2437f9ba7414781EA457AAB23a8723B90775" target="_blank" rel="noopener noreferrer">0x7F7f…0775</a>. It verifies the launch event, successful creator-signed receipt and token contract before publishing one binding shared by the website, admission service and Radar. KNTQ launch pools are not supported. A reorganization or ambiguous multiple launches removes holder access until verification succeeds.</p>
+              <p>Token contract · <span class="holder-contract" id="docs-holder-contract" role="status">Checking launch status…</span></p>
+              <p>The thresholds below assume a supply of 1 billion tokens. Mid and Core scale with the token supply. Base applies until launch.</p>
+              <h3>Trading fee discounts · next release</h3>
+              <div class="table-wrap">
+              <table>
+                <caption>Planned holder fee tiers</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tier</th>
+                    <th scope="col">Min. tokens</th>
+                    <th scope="col">Indicative fee rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Base</th>
+                    <td>0</td>
+                    <td>0.50%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mid</th>
+                    <td>1,000,000</td>
+                    <td>0.30%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Core</th>
+                    <td>5,000,000</td>
+                    <td>0.10%</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+              <h3>Radar tools for holders</h3>
+              <p>In <a href="#radar">Spread Radar</a>, connect your holder wallet, then choose <strong>Verify holder access</strong> to sign a free login message. This creates a one-hour server session. Account or network changes require verification again. The server rechecks your current balance with a maximum 15-second cache. Before the token launches, every wallet stays on Base.</p>
+              <div class="table-wrap"><table>
+                <caption>Radar access by holder tier</caption>
+                <thead><tr><th scope="col">Tier</th><th scope="col">Persistent alerts</th><th scope="col">Data requests per hour</th><th scope="col">Tools</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Base</th><td>0</td><td>0</td><td>Public single-stock Radar</td></tr>
+                  <tr><th scope="row">Mid</th><td>3 active</td><td>60</td><td>Filtered market data and one-stock alert creation</td></tr>
+                  <tr><th scope="row">Core</th><td>50 active</td><td>300</td><td>Mid tools, batch alert creation and CSV export</td></tr>
+                </tbody>
+              </table></div>
+              <p>Filter by absolute spread, premium or discount, U.S. quote price range, symbols and quote freshness (15 minutes by default, up to 24 hours). Each data request or CSV export uses one request from your hourly quota. Session checks and alert management do not use this quota. The tool shows your current usage and reset time. Missing or expired references cannot produce a spread.</p>
+              <p>Price alerts compare the regular Underlying share quote in USD. Holder tools use CNBC when available and Yahoo Finance as a fallback; each result and CSV row identifies its quote source. Spread alerts compare the settlement reference against that quote in percent. The server checks alerts every 30 seconds, including while your browser is closed, and only triggers from sources no older than 15 minutes with a valid reference for spread alerts. A hit triggers once; delete it and create a new alert to arm it again. Changing a data filter does not change alert freshness.</p>
+              <p>Triggered alerts appear in Radar when you return. Optional browser notifications require your permission and an open Radar page. Core batch requests accept the configured Elysium catalog symbols, subject to the 50-active-alert limit. If your balance falls below 1M, active alerts pause. If it falls from Core to Mid, the oldest three active alerts continue. Remaining alerts resume when your tier qualifies again. Deleting an alert stops future checks; its recorded trigger remains in your history.</p>
+              <p>Connect the wallet that holds the tokens to see your tier in <a href="#account">Account &amp; limits</a>. For orders with a rate in the signed receipt, multiply the filled quantity by the clearing price and the rate to check the USDC estimate.</p>
+            </article>
+            <article id="docs/orders" aria-labelledby="docs-orders-heading">
+              <h2 id="docs-orders-heading">Private limit orders</h2>
+              <p>In <a href="#trade">Trade</a>, choose a stock and buy or sell. Enter a whole number of lots and the limit price per lot in USDC. A buy limit is the highest price you’ll pay. A sell limit is the lowest you’ll accept. <strong>Use reference price</strong> can populate the limit when a valid price is available. Review the total value at your limit before sending.</p>
+              <p>The local agent signs the order and sends it to the identified operator over an encrypted connection. The operator can see the order before the batch closes. The signed orders the operator executes are published in the settlement transaction and checked by the contract.</p>
+              <p>Your balance, active policy and eligible reference price affect whether an order can settle. A valid limit specifies your price boundary. It takes a compatible order in the batch to produce a fill. After a fill, Order activity shows the estimated fee for your <a href="#docs/holder-benefits">holder tier</a> when the signed receipt includes a rate.</p>
+            </article>
+            <article id="docs/order-activity" aria-labelledby="docs-order-activity-heading">
+              <h2 id="docs-order-activity-heading">Order activity and signed receipts</h2>
+              <p>Open <strong>Order activity</strong> below the trade form to inspect local agent orders. A signed admission receipt records the operator’s decision, the order digest and the batch. Use <strong>Download signed receipt</strong> to save the receipt JSON when available.</p>
+              <dl>
+                <dt>Awaiting receipt</dt><dd>The decision has not arrived. Refresh activity and check the previous request before sending another order.</dd>
+                <dt>Accepted or rejected</dt><dd>The operator admitted or declined the order. A rejection can include a reason. Acceptance precedes settlement.</dd>
+                <dt>Confirming settlement</dt><dd>A settlement transaction is being checked for the batch. The verified result can show a full fill, a partial fill or zero fills.</dd>
+                <dt>Excluded or settlement reverted</dt><dd>An order may be left out during settlement checks, or the batch transaction may have failed. Inspect the status and any linked transaction.</dd>
+              </dl>
+              <p>If a response was interrupted, use <strong>Restore previous order</strong> to recover the request from the agent rather than submitting a duplicate decision.</p>
+            </article>
+            <article id="docs/settlement" aria-labelledby="docs-settlement-heading">
+              <h2 id="docs-settlement-heading">Batch settlement and verification</h2>
+              <p>Eligible orders in a batch match at a single clearing price within the reference price band. Compatible limits and available quantities determine whether a particular order fills fully, partially or at all. When the contract lacks an eligible quote, settlement may pause even if Markets still shows a saved stock price.</p>
+              <ol>
+                <li>Copy a settlement transaction hash from the order details or the explorer.</li>
+                <li>Open <a href="#receipts">Batch receipts</a>, select the corresponding stock and paste the hash.</li>
+                <li>Use <strong>Find receipt</strong> to check the confirmed batch, matched quantity and clearing price. Review the individual order separately for your own filled quantity. Read <a href="#docs/services">how batches are submitted and funded</a> if a result is still pending.</li>
+              </ol>
+            </article>
+            <article id="docs/services" aria-labelledby="docs-services-heading">
+              <h2 id="docs-services-heading">Settlement services and availability</h2>
+              <p>Your local agent signs orders and runs your strategies. Separate REMO services receive orders, submit authorized batches and deliver price observations. These services run automatically on Elysium; you do not need to start a server or manually settle each batch.</p>
+              <dl>
+                <dt>Price delivery</dt><dd>A service reads the supported wrapped-token spot prices on HyperCore through HyperEVM and pays to send an authenticated observation to Elysium. A confirmed source transaction does not by itself prove that Elysium has received the observation. Settlement uses the original observation time and rejects a reference outside the configured age window. The deployed reference has a ten-minute maximum age; the active contract determines the limit.</dd>
+                <dt>Batch submission</dt><dd>The settlement service pays HYPE to submit the exact batch authorized by the registered market operator. It cannot change your signed limit, quantity, account or stock. The contract rechecks signatures, limits, authorization and prices before moving trading balances.</dd>
+                <dt>Restart and recovery</dt><dd>The services retain submission records and check their existing transaction hashes after a restart. They reconcile confirmations before attempting new work. An admission receipt means an order was accepted for processing; it does not guarantee a fill or immediate settlement.</dd>
+              </dl>
+              <p>Account creation, approvals, deposits, withdrawals and policy changes are wallet transactions that need HYPE in your Elysium wallet. Private order signing does not require the local agent to pay network gas. Price delivery and batch submission are operating costs paid by their respective services; REMO does not currently deduct a trading fee from your fill. The holder fee rates remain a <a href="#docs/holder-benefits">future release</a>.</p>
+              <p>If a reference expires, a delivery is delayed, or a service lacks gas, new settlement can pause. Refresh the reference and order status instead of submitting the same decision again. Existing trading balances remain recorded. You can withdraw available funds through <a href="#account">Account &amp; limits</a> without a fresh reference, subject to the asset's transfer rules and escrow solvency.</p>
+            </article>
+            <article id="docs/history" aria-labelledby="docs-history-heading">
+              <h2 id="docs-history-heading">Your orders and fills</h2>
+              <p>With the owner wallet connected, open <a href="#transactions">Your orders</a>. <strong>All orders</strong> shows available order activity for the wallet. <strong>Fills</strong> narrows the history to orders with executions. Use <strong>Refresh</strong> to check again.</p>
+              <p>Select a row for identifiers, quantity, outcome and linked transactions when available. Copy the settlement hash for a <a href="#docs/settlement">batch receipt lookup</a> or open the transaction in the Elysium explorer. For an order still awaiting its admission receipt, check the corresponding Agent order in Trade.</p>
+            </article>
+            <article id="docs/strategies" aria-labelledby="docs-strategies-heading">
+              <h2 id="docs-strategies-heading">Daily strategies</h2>
+              <p>In <a href="#strategies">Strategies</a>, bind an agent, choose a stock and side, set whole lots per day and a USDC limit, then choose a duration from 1 to 365 days. Start now or supply a first order time in UTC.</p>
+              <p>The agent attempts one order per 24-hour interval subject to the current policy. Keep it running if you close the browser. It skips slots more than five minutes late. <strong>Execution history</strong> shows the outcome for each slot and any resulting fill.</p>
+              <p>Pause future attempts from the strategy card and resume under a valid matching policy. Accepted orders can still settle after a pause. Revoking the policy invalidates outstanding signatures under that authorization.</p>
+            </article>
+            <article id="docs/contracts" aria-labelledby="docs-contracts-heading">
+              <h2 id="docs-contracts-heading">Contracts and public verification</h2>
+              <p>REMO is deployed on Elysium and its public workspace is available at remodex.app. The market contract checks signed orders, current authorizations and eligible clearing prices. The trading account manages the owner’s funded balances and agent risk policy. The catalog lists the supported stock-token contracts. Verify their issuer, backing and bridge risks independently.</p>
+              <p>All 18 instruments share one settlement Hub. Price delivery uses one HyperEVM relay and one Elysium receiver, for three core contracts in total. Trading accounts are created separately when users need them.</p>
+              <p>Open a stock’s detail panel to verify its token contract in the Elysium explorer. The <a href="./deployment.json">verified core deployment record</a> lists the deployed Hub, reference receiver, source relay and all 18 registered assets. The <a href="./private-markets.json">private market release manifest</a> identifies the public trading markets and their operator endpoints. Use a confirmed settlement receipt or explorer transaction to verify a specific execution.</p>
+            </article>
+            <article id="docs/help" aria-labelledby="docs-help-heading">
+              <h2 id="docs-help-heading">Troubleshooting</h2>
+              <dl>
+                <dt>Wallet missing or sign-in failed</dt><dd>Unlock the wallet, select an account and confirm the sign-in request. Reconnect after changing accounts. Check the selected network if prompted.</dd>
+                <dt>Pairing rejected or Agent disconnected</dt><dd>Keep the agent running on the browser’s computer, use the latest code and check the configured origin. See <a href="#docs/pairing">Install and pair the agent</a>.</dd>
+                <dt>Cannot send an order</dt><dd>Check the market, selected stock, account binding, available funds, remaining risk limits, expiry and oracle status.</dd>
+                <dt>Reference price unavailable</dt><dd>Refresh and check the HyperEVM observation time. Settlement requires a sufficiently recent, authenticated delivered observation. HyperCore state, parent or child chain outages, relay funding or retryable delivery failures can suspend settlement. A saved U.S. quote can remain visible.</dd>
+                <dt>Accepted order with no fill</dt><dd>Refresh Order activity and open the batch result when available. A batch can settle with zero fills when quantities and limits do not cross. A pending result can also mean it is waiting for a valid reference or the settlement service; see <a href="#docs/services">service availability</a>.</dd>
+                <dt>Holder access unavailable</dt><dd>Connect the wallet that holds the verified Elysium project token and check its contract and balance in <a href="#account">Account &amp; limits</a>. An unbound token, insufficient balance or failed verification can leave access at Base. The reviewed HYPE-factory launch check runs every five seconds; the API rechecks eligibility separately. See <a href="#docs/holder-benefits">holder benefits</a>.</dd>
+                <dt>Batch receipt not found</dt><dd>Verify that the hash is a confirmed settlement transaction for the selected stock and network.</dd>
+              </dl>
+            </article>
+            <article id="docs/glossary" aria-labelledby="docs-glossary-heading">
+              <h2 id="docs-glossary-heading">Glossary</h2>
+              <dl>
+                <dt>USDC</dt><dd>The quote asset used by supported REMO stock pairs.</dd>
+                <dt>Elysium</dt><dd>The network used by this edition for trading balances, accounts and settlement, with chain ID 99901 and HYPE gas.</dd>
+                <dt>HyperEVM and HyperCore</dt><dd>HyperEVM is the source network used to observe HyperCore stock-token spot prices. The price observation must reach Elysium before it can serve as this edition's settlement reference.</dd>
+                <dt>Lot</dt><dd>One whole supported wrapped stock token. It does not necessarily represent exactly one underlying U.S. share.</dd>
+                <dt>Mandate or policy</dt><dd>The owner’s on-chain authorization for an agent, including limits and expiry.</dd>
+                <dt>Order digest</dt><dd>The signed order’s unique hash used to correlate a receipt and settlement.</dd>
+                <dt>Oracle price band</dt><dd>The contract’s eligible clearing-price interval, currently 1% above or below the delivered HyperCore spot reference. This band does not eliminate spot-market manipulation or bridge risk.</dd>
+                <dt>Admission receipt</dt><dd>The operator-signed record of its decision to accept or reject an order.</dd>
+                <dt>Batch receipt</dt><dd>The confirmed on-chain settlement record for a group of orders.</dd>
+                <dt>Holder tier</dt><dd>The Base, Mid or Core access level based on the connected wallet's verified project-token balance. It controls eligible Radar tools and API quotas. Trading fee discounts remain planned for a future release.</dd>
+                <dt>Indicative fill fee</dt><dd>A USDC estimate based on filled notional and the holder tier. Settlement does not deduct it.</dd>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section id="overview" aria-labelledby="overview-heading" hidden>
+          <div class="workspace-banner workspace-banner--overview" data-title-scene="overview">
+            <div class="banner-copy"><h1 id="overview-heading">Your rules. Private orders.</h1>
+              <p class="banner-description">Trade stock tokens against USDC. Set limits for your agent and track each order through settlement.</p>
+            </div>
+            <a class="primary banner-action" href="#markets">Browse markets</a>
+          </div>
+          <dl id="stats" class="stats">
+            <div><dt>Latest block</dt><dd id="latest-block" aria-live="polite">…</dd></div>
+            <div><dt>Stock tokens</dt><dd><a id="asset-count" href="#markets" aria-label="Browse stock tokens">—</a></dd></div>
+            <div><dt>Tradable pairs</dt><dd><a id="market-count" href="#trade" aria-label="Open trading desk">…</a></dd></div>
+          </dl>
+          <nav class="shortcuts" aria-label="Trading actions">
+            <a class="shortcut" href="#trade"><span class="shortcut-icon"><svg class="folio-icon" data-glyph="trade-arrows" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg?v=5ce1c645ee5c#trade-arrows"/><use href="/assets/workspace.svg?v=5ce1c645ee5c#trade-arrows-detail"/></svg></span><span><strong>Trade</strong><small>Place a private limit order</small></span></a>
+            <a class="shortcut" href="#strategies"><span class="shortcut-icon"><svg class="folio-icon" data-glyph="schedule" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg?v=5ce1c645ee5c#schedule"/><use href="/assets/workspace.svg?v=5ce1c645ee5c#schedule-detail"/></svg></span><span><strong>Strategies</strong><small>Schedule daily limit orders</small></span></a>
+            <a class="shortcut" href="#account"><span class="shortcut-icon"><svg class="folio-icon" data-glyph="limits" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg?v=5ce1c645ee5c#limits"/><use href="/assets/workspace.svg?v=5ce1c645ee5c#limits-detail"/></svg></span><span><strong>Account &amp; limits</strong><small>Manage funds and agent permissions</small></span></a>
+          </nav>
+        </section>
+          <section id="portfolio" aria-labelledby="portfolio-heading" hidden>
+            <div class="workspace-banner workspace-banner--page" data-title-scene="portfolio"><div class="banner-copy"><h1 class="workspace-page-title" id="portfolio-heading">Portfolio</h1><p class="banner-description">Look up a wallet to see its USDC and stock token balances.</p></div></div>
+            <div class="lookup-panel">
+              <h2>Wallet balances</h2>
+              <form id="balance-form" class="form-row">
+                <input id="address" aria-label="Wallet address" placeholder="Wallet address · 0x…" required spellcheck="false" autocomplete="off">
+                <button class="primary">Look up</button>
+              </form>
+              <p class="status" id="balance-status" role="status"></p>
+            </div>
+            <div class="box table-wrap portfolio-balances" id="balance-results" hidden>
+              <table aria-label="Wallet balances"><thead><tr><th scope="col">Asset</th><th scope="col">Balance</th></tr></thead><tbody id="balance-holdings"></tbody></table>
+            </div>
+          </section>
+          <section id="markets" aria-labelledby="stock-heading" hidden>
+            <div class="records-panel">
+              <div id="markets-banner" class="section-head market-page-title workspace-banner workspace-banner--page" data-title-scene="markets"><div class="banner-copy"><h1 id="stock-heading">Markets</h1><p class="banner-description">Browse stock prices and daily changes, build your watchlist, and view REMO trading activity.</p></div></div>
+              <div class="market-views" id="market-views" role="group" aria-label="Market data">
+                <button type="button" data-market-view="prices" aria-pressed="true">Stock prices</button>
+                <button type="button" data-market-view="trades" aria-pressed="false">REMO trades</button>
+              </div>
+              <div class="box stock-directory" data-market-view="prices" aria-labelledby="stock-heading">
+                <div class="stock-toolbar">
+                  <label class="stock-search"><svg class="folio-icon" data-glyph="search" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#search"/><use href="/assets/workspace.svg#search-detail"/></svg><input id="stock-search" type="search" aria-label="Search stock tokens by symbol or name" placeholder="Search symbol or name" autocomplete="off" spellcheck="false"></label>
+                  <div class="stock-filters" id="stock-filters" role="group" aria-label="Filter assets">
+                    <button type="button" aria-pressed="true" data-filter="all">All assets <span class="filter-count"></span></button>
+                    <button type="button" aria-pressed="false" data-filter="favorites">Watchlist <span class="filter-count"></span></button>
+                  </div>
+                  <label class="market-sort">Sort <select id="market-sort" aria-label="Sort markets"><option value="symbol">Symbol A–Z</option><option value="gainers">Top gainers</option><option value="losers">Top losers</option></select></label>
+                </div>
+                <p id="market-as-of" class="market-caption" role="status">Checking stock prices…</p>
+                <div class="table-wrap"><table aria-label="Stock prices" id="market-table"><thead><tr><th scope="col">Asset</th><th scope="col" class="quote-heading">Price (USD)</th><th scope="col" class="quote-heading">Day change</th><th scope="col">Quote time (ET)</th><th scope="col">Action</th></tr></thead><tbody id="stocks"></tbody></table></div>
+                <div id="stock-empty" hidden><p>No stocks match these filters.</p><button type="button" class="secondary">Clear filters</button></div>
+                <small id="stock-count" role="status"></small>
+              </div>
+            </div>
+          </section>
+          <section id="radar" aria-labelledby="radar-heading" hidden>
+            <div class="workspace-banner workspace-banner--page" data-title-scene="spread-radar">
+              <div class="banner-copy"><h1 class="workspace-page-title" id="radar-heading">Spread Radar</h1>
+                <p class="banner-description">Compare Underlying share quotes, REMO fills and the price the settlement contract uses.</p>
+              </div>
+            </div>
+            <div class="box radar-prices">
+              <div class="radar-toolbar">
+                <div class="market-stock-identity" id="radar-stock"></div>
+                <div class="radar-actions">
+                  <button class="secondary" type="button" id="radar-change" aria-haspopup="dialog">Change stock</button>
+                  <button class="secondary" type="button" id="radar-refresh">Refresh</button>
+                </div>
+              </div>
+              <dl class="radar-sources" aria-label="Price sources">
+                <div data-source="underlying"><dt>Underlying share quote</dt><dd data-price>—</dd><dd data-status>Checking CNBC…</dd><dd data-time></dd></div>
+                <div data-source="fill"><dt>REMO last fill</dt><dd data-price>—</dd><dd data-status>Checking settlements…</dd><dd data-time></dd></div>
+                <div data-source="settlement"><dt>Settlement reference</dt><dd data-price>—</dd><dd data-status>Checking the contract…</dd><dd data-time></dd></div>
+              </dl>
+              <p class="sr-only" id="radar-progress" role="status"></p>
+            </div>
+            <section class="box radar-spread" aria-labelledby="radar-spread-heading">
+              <div class="section-head"><h2 id="radar-spread-heading">Spread vs. U.S. quote</h2></div>
+              <p class="radar-note" id="radar-rate"></p>
+              <dl class="radar-comparisons">
+                <div data-spread="fill"><dt>Last fill</dt><dd><span class="radar-track" aria-hidden="true"><span></span></span><strong>—</strong></dd></div>
+                <div data-spread="settlement"><dt>Settlement reference</dt><dd><span class="radar-track" aria-hidden="true"><span></span></span><strong>—</strong></dd></div>
+              </dl>
+              <p class="radar-note">Positive spreads mean a premium. Negative spreads mean a discount. Prices may be recorded at different times.</p>
+            </section>
+            <section id="radar-benefits" class="box radar-benefits" aria-labelledby="radar-benefits-heading"></section>
+          </section>
+          <section id="transactions" aria-labelledby="transactions-heading" hidden>
+            <div class="workspace-banner workspace-banner--page" data-title-scene="transactions"><div class="banner-copy"><h1 class="workspace-page-title" id="transactions-heading">Transactions</h1><p class="banner-description">Review your orders and fills, and follow each order through settlement.</p></div></div>
+            <div class="section-head personal-heading">
+              <h2 id="personal-heading">Your orders</h2>
+              <span id="history-wallet" class="wallet-label" hidden></span>
+            </div>
+            <div class="box personal-ledger">
+              <div id="history-toolbar" class="history-toolbar" hidden>
+                <div id="history-filters" class="stock-filters" role="group" aria-label="Order history">
+                  <button type="button" data-kind="orders" aria-pressed="true">All orders</button>
+                  <button type="button" data-kind="fills" aria-pressed="false">Fills</button>
+                </div>
+                <button type="button" class="receipt-copy" id="history-refresh-personal">Refresh</button>
+              </div>
+              <p id="history-status" role="status" aria-live="polite">Checking wallet…</p>
+              <div id="personal-orders"></div>
+              <div id="history-actions" hidden>
+                <button type="button" class="primary" id="history-connect">Connect wallet</button>
+              </div>
+            </div>
+          </section>
+        <section id="market" aria-labelledby="legacy-heading" hidden>
+          <div id="legacy-banner" class="workspace-banner workspace-banner--page" data-title-scene="market"><div class="banner-copy"><h1 class="workspace-page-title" id="legacy-heading">Legacy market</h1><p class="banner-description">Access the original market to manage trading balances, agent permissions, orders and settlement.</p></div></div>
+          <section class="market-context box" aria-labelledby="pair">
+            <div class="market-identity"><span class="market-mark" hidden></span><div><h2 id="pair"></h2><select id="market-select" aria-label="Select stock market" hidden></select></div></div>
+            <p id="deployment" class="subtle"></p>
+            <p id="trade-status" role="status" class="status">Loading market…</p>
+            <button class="primary wallet-button" id="connect" type="button" disabled>Connect wallet</button>
+          </section>
+          <div class="tabs" id="legacy-tabs" hidden aria-hidden="true">
+              <button data-tab="account" aria-pressed="true"><svg class="folio-icon" data-glyph="portfolio-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#portfolio-icon"/><use href="/assets/workspace.svg#portfolio-icon-detail"/></svg><span>Account</span></button><button data-tab="mandate" aria-pressed="false"><svg class="folio-icon" data-glyph="shield" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#shield"/><use href="/assets/workspace.svg#shield-detail"/></svg><span>Agent access</span></button><button id="automation-tab" data-tab="automation" aria-pressed="false" hidden><svg class="folio-icon" data-glyph="activity" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#activity"/><use href="/assets/workspace.svg#activity-detail"/></svg><span>Auto orders</span></button><button data-tab="order" aria-pressed="false"><svg class="folio-icon" data-glyph="market-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#market-icon"/><use href="/assets/workspace.svg#market-icon-detail"/></svg><span>Orders</span></button><button data-tab="batches" aria-pressed="false"><svg class="folio-icon" data-glyph="receipt-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/workspace.svg#receipt-icon"/><use href="/assets/workspace.svg#receipt-icon-detail"/></svg><span>Settlement</span></button>
+            </div>
+          <fieldset id="market-controls" disabled hidden>
+            <div data-view="account" class="box trade-box"><h2>Trading balance</h2>
+              <dl id="account-details" class="details"></dl>
+              <form id="funds-form" class="fields">
+                <label>Action<select name="action"><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option></select></label>
+                <label>Asset<select name="asset"><option value="quote">Cash</option><option value="base">Stock</option></select></label>
+                <label>Amount<input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+                <button class="primary trade-action">Deposit</button>
+              </form>
+            </div>
+            <div data-view="mandate" class="box trade-box" hidden><h2>Agent access</h2>
+              <p class="subtle">Authorize an agent to place orders within your limits. You can revoke access at any time.</p>
+              <a class="receipt-copy" href="./agent-kit.zip" download>Download agent tools</a>
+              <dl id="mandate-details" class="details"></dl>
+              <form id="mandate-form" class="fields">
+                <label class="wide">Agent public address<input name="agent" placeholder="0x…" required></label>
+                <label class="wide">Permission<select name="permission"><option value="buy">Buy stock with cash</option><option value="sell">Sell stock for cash</option></select></label>
+                <label><span id="per-label">Per-order limit · cash</span><input name="per" inputmode="decimal" required></label>
+                <label><span id="total-label">Total limit · cash</span><input name="total" inputmode="decimal" required></label>
+                <label>Expires at<input type="datetime-local" name="expiry" step="1" required></label>
+                <button class="primary trade-action">Authorize agent</button>
+              </form>
+              <button id="inspect-grant" type="button" class="secondary">Check mandate</button>
+              <div id="session-binding" hidden><label for="session-command">Run on the agent after authorization</label>
+                <input id="session-command" type="text" readonly spellcheck="false"><button id="copy-session" type="button" class="secondary">Copy command</button></div>
+              <button id="revoke" type="button" class="secondary trade-action" hidden>Revoke mandate</button>
+            </div>
+            <div data-view="automation" class="box trade-box" hidden>
+              <h2>Automatic limit order</h2>
+              <dl id="automation-details" class="details"></dl>
+              <button id="automation-deposit" type="button" class="secondary" hidden>Deposit funds</button>
+              <button id="automation-authorize" type="button" class="secondary" hidden>Set agent mandate</button>
+              <form id="automation-form" class="fields" hidden>
+                <label>Quantity · whole NVDA tokens<input name="quantity" inputmode="numeric" required></label>
+                <label>Limit price · USDC<input name="price" inputmode="decimal" required></label>
+                <output id="automation-value" class="wide status" hidden></output>
+                <button class="primary trade-action">Queue order</button>
+              </form>
+              <button id="automation-submit" type="button" class="primary trade-action" hidden>Submit with wallet</button>
+              <button id="automation-cancel" type="button" class="secondary trade-action" hidden>Cancel instruction</button>
+              <p id="automation-status" class="status" role="status"></p>
+            </div>
+            <div data-view="order" class="box trade-box" hidden><h2>Limit order</h2>
+              <form id="order-form" class="fields">
+                <label class="wide">Account owner<input name="owner" required placeholder="0x…"></label>
+                <label>Side<select name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+                <label>Quantity · whole tokens<input name="quantity" inputmode="numeric" required></label>
+                <label>Limit price · cash<input name="price" inputmode="decimal" required></label>
+                <button class="primary trade-action">Place order</button>
+              </form>
+              <h3>Batch orders</h3><div id="orders"></div>
+              <div id="my-orders" hidden><h3>Your recent orders</h3><div id="order-history"></div></div>
+            </div>
+            <div data-view="batches" class="box trade-box" hidden><div class="section-head"><h2>Batch settlement</h2><button id="refresh" type="button" class="secondary">Refresh</button></div>
+              <dl id="batch-details" class="details"></dl>
+              <button class="primary trade-action" id="settle" type="button">Settle batch</button>
+              <h3>Recent settlements</h3><div id="settlements"></div>
+            </div>
+          </fieldset>
+        </section>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

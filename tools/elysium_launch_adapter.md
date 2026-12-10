@@ -1,0 +1,18 @@
+# ELYS holder-token launch binding
+
+The watcher scans Elysium 99901 for `Launched(address,address,bytes32,string,uint256)` from a reviewed ELYS factory. The event indexes the token, creator and pool ID in that order. The canonical successful receipt must contain the exact event and show the configured issuer as `from` and the reviewed factory as `to`. The watcher checks the factory runtime at the launch block and reads token code, name, symbol, 18 decimals and fixed 1 billion supply at the same block.
+
+[ELYS documentation](https://dev.elys.run/docs) lists the first factory and token rules. The [ELYS launch form](https://elys.run/launch) describes the single wallet confirmation on Elysium. The [ELYS launch board](https://elys.run/) includes coins emitted by the first two factory versions. Read-only calls to `https://rpc.elysium.kinetiq.xyz` verified the deployment receipts, first code blocks, runtime hashes and sample launch receipts below. All four deployments have the same deployer and initial owner. The individual wallet that signs a launch is the issuer used for holder binding.
+
+| Factory | First code block | Deployment receipt | Direct launch receipt |
+| --- | ---: | --- | --- |
+| `0x8ea209f59c6dcd8b4160958f2d4fc46089e6af5e` | 874334 | [Deployment](https://elyscan.live/tx/0x085b2ea6725090ce0d6f0ee8d89b3a3000a40b3b9004ea1e3378b28829eeb122) | [Elys Cat](https://elyscan.live/tx/0x032d356bb583750b2ce72a5239e8c90dd98f58d94e8086919af61d5375dcaf6d) |
+| `0xe545263c0ec9e72b3e493c636ad0290130e17e77` | 2487619 | [Deployment](https://elyscan.live/tx/0xbfd8af465c4110630e02e6db4c8688e5121bd888baaf8aeb03120bf039e00dbc) | [EGG](https://elyscan.live/tx/0x0de37545562c91313fe040d57a84be228ca1708b2b6e3ac1108331c159b4fe35) |
+| `0xaba343d5f73937bcf52415d4054635d768d60d11` | 3355418 | [Deployment](https://elyscan.live/tx/0xe6137ee9476473688ae4c5c34aa6c6ab069dddab1bd084dfc9e426e28101d1cc) | [MOGGLES](https://elyscan.live/tx/0x5ba26ef2777124598d05c73e8ef97aa9367f03e81f18c71ab5b2b4909de933cc) |
+| `0x774bf5897da16d86cf0ce784020f49ac7c755ac1` | 4221496 | [Deployment](https://elyscan.live/tx/0xee937501ba6c2a6627874bc64ccb12461f0287f4527f3592232c27ce15c0fe54) | [THE NEXT MEME ERA](https://elyscan.live/tx/0xcced867e6d714721cce6f0d270b32eca6165f68feda667239a3abe1310587549) |
+
+Set `NEWLEAF_ELY_LAUNCH_ISSUER` to the confirmed REMO EVM wallet that signs the ELYS launch. For an ELYS wallet used with Solana sign-in, use that wallet's EVM address. Set `NEWLEAF_ELY_LAUNCH_FROM_BLOCK` to a confirmed Elysium block at or before the intended launch. The historical launch receipts in the table are protocol examples.
+
+Run `node tools/holder_launch_watch.mjs STATE_DIRECTORY` for one scan or add `--watch` for five-second polling. Use a service-owned mode `0700` directory outside the website project. Set `NEWLEAF_ELY_HOLDER_PUBLIC_FILE` to export the verified token's public metadata atomically into a service-owned mode `0755` directory. The service template exports `/var/lib/newleaf-ely-public/holder-utility.json` in mode `0644` for the site, Radar and order operator. The export returns to the unbound state when the watcher loses a canonical binding or encounters a verification error. Run a single watcher per state directory and publication path.
+
+The current adapter covers direct issuer-to-factory receipts. A different factory or transaction route requires its own verified deployment and issuer attribution before adding support. A reverted transaction, an orphaned binding or multiple launches from the configured issuer in the scan window cannot select a token for holders. Polling uses the latest chain head and invalidates an orphaned binding when the next successful scan detects the fork.

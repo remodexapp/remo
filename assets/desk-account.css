@@ -1,0 +1,92 @@
+#account-desk { display: grid; align-items: start; gap: 18px; }
+#account-desk > .box { margin: 0; container-type: inline-size; }
+#receipts-desk { container-type: inline-size; max-width: 54rem; }
+
+.account-lookup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.account-lookup label, .account-policy label, #move-funds label { min-width: 0; }
+.account-lookup button { min-height: 44px; }
+.account-lookup input, .account-policy input[name=agent] {
+  font-variant-numeric: tabular-nums;
+}
+
+.account-policy { display: grid; gap: 16px; }
+.policy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.policy-actions #back-to-ticket { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 6px; font-size: 14px; }
+.policy-group, .fund-direction { min-width: 0; margin: 0; padding: 0; border: 0; }
+.policy-group legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 15px 0 0;
+  border-top: 1px solid var(--border);
+  font-family: var(--heading);
+  font-size: 15px;
+  font-weight: 625;
+  letter-spacing: -.02em;
+}
+.policy-limits, .policy-stops { display: grid; clear: both; gap: 12px; align-items: end; }
+.policy-limits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.policy-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#policy-delay { margin-block: 14px; color: var(--muted-foreground); font-size: 13px; }
+#private-funds .fields { margin-top: 0; gap: 16px; }
+.fund-sr-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#account-desk #account-state:not(:empty), #receipts-desk #result:not(:empty) {
+  margin-top: 20px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+#receipts-desk .account-lookup label { font-size: 15px; font-weight: 610; gap: 9px; }
+#receipts-desk .account-lookup label > input { font-size: 16px; }
+#receipts-desk #result dt { max-width: 55%; }
+
+@media (min-width: 1101px) {
+  #account-desk { grid-template-columns: minmax(0, 1fr); }
+  #account-desk:has(#private-funds[hidden]) > .account-access {
+    display: grid;
+    grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.3fr);
+    align-items: end;
+    gap: 16px;
+  }
+  #account-desk:has(#private-funds[hidden]) > .account-access h2 {
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #account-desk:has(#private-funds:not([hidden])) {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+  #account-desk:has(#private-funds:not([hidden])) > .box:has(.account-policy) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@container (min-width: 48rem) {
+  .account-policy { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 24px; }
+  .account-policy > label, .policy-actions { grid-column: 1 / -1; }
+}
+@container (max-width: 25rem) {
+  .policy-stops { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 21rem) {
+  .account-lookup { grid-template-columns: minmax(0, 1fr); }
+  .account-lookup button { justify-self: start; }
+  .policy-limits { grid-template-columns: minmax(0, 1fr); }
+  .policy-limits label { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); align-items: center; }
+}
+
+#account-desk > .holder-benefits { grid-column: 1 / -1; }
+.holder-benefits #holder-status { margin-top: 0; }
+.holder-benefits #holder-details:not(:empty) { margin-top: 12px; }
+#ticket-holder { margin-top: 10px; }

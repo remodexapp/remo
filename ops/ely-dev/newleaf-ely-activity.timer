@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh REMO ELY settlement statistics
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=newleaf-ely-activity.service
+
+[Install]
+WantedBy=timers.target

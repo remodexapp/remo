@@ -1,0 +1,15 @@
+.workspace-banner--desk .banner-description {
+  max-width: 50ch;
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+
+@media (min-width: 601px) {
+  .workspace-banner--desk .banner-copy {
+    flex: 1 1 19rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .workspace-banner--desk { min-height: 192.34375px; }
+}

@@ -1,0 +1,6 @@
+Wallet logos from Web3 Icons (MIT), revision 172f57f38fca75007002a4d707e08f33d82ba3a5
+https://github.com/0xa3k5/web3icons/tree/172f57f38fca75007002a4d707e08f33d82ba3a5
+
+Bitget Wallet logomark from its official brand kit
+https://web3.bitget.com/brand-kit
+https://web3.bitget.com/bgwactivity-static/_next/static/media/Bitget-Wallet-Logomark-White.04k3xsrgs0htn.svg

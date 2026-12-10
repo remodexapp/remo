@@ -1,0 +1,25 @@
+:root {
+  --folio-radius-inner: 10px;
+  --folio-radius-control: 14px;
+  --folio-radius-panel: 20px;
+  --folio-radius-frame: 28px;
+  --background: #f7faf3;
+  --canvas: #f1f6ec;
+  --card: #fffffc;
+  --card-foreground: #15211a;
+  --foreground: #112019;
+  --primary: #b7e49e;
+  --primary-foreground: #142719;
+  --brand: #407238;
+  --brand-soft: #d5f1bc;
+  --brand-deep: #345f32;
+  --glow: #a8e891;
+  --secondary: #e8f0e2;
+  --accent: #e1efd8;
+  --muted: #e8eee2;
+  --muted-foreground: #485747;
+  --border: #293e251e;
+  --ring: #659b53;
+  --success: #3e743b;
+  --shadow-color: 111 18% 24%;
+}

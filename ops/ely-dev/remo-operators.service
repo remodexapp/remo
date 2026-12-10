@@ -1,0 +1,27 @@
+[Unit]
+Description=REMO independently scoped stock operators
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/remo/enable-public-services
+
+[Service]
+Type=simple
+User=remo-operator
+Group=remo-operator
+WorkingDirectory=/opt/remo-runtime
+Environment=NEWLEAF_HOLDER_CONFIG=/var/lib/remo-public/holder-utility.json
+ExecStart=/opt/remo-node/bin/node tools/elysium_operator_group.mjs --manifest /opt/remo-runtime/app/private-markets.json --config-dir /etc/remo --state-dir /var/lib/remo-operator --private-spool /var/lib/remo-spool --reference-demand-dir /var/lib/remo-reference-demand
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/remo-operator /var/lib/remo-spool /var/lib/remo-reference-demand
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

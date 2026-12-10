@@ -1,0 +1,431 @@
+[
+  {
+    "ticker": "AAPL",
+    "file": "aapl.png",
+    "source": "https://www.apple.com/favicon.ico",
+    "domain": "apple.com",
+    "version": "697ab51e0b6e"
+  },
+  {
+    "ticker": "NVDA",
+    "file": "nvda.svg",
+    "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/logo-and-brand/nvidia-logo-vert.svg",
+    "domain": "nvidia.com",
+    "displayAdjustment": "Trimmed outer blank SVG canvas via viewBox; official paths and colors are unchanged.",
+    "version": "0da3e392df82"
+  },
+  {
+    "ticker": "TSLA",
+    "file": "tsla.png",
+    "source": "https://www.tesla.cn/themes/custom/tesla_frontend/assets/favicons/favicon-196x196.png",
+    "domain": "tesla.com",
+    "version": "c82462c37d74"
+  },
+  {
+    "ticker": "AMD",
+    "file": "amd.png",
+    "source": "https://d1io3yog0oux5.cloudfront.net/_59a10fed42570ba5df5cfc8496b53b1d/amd/files/theme/images/favicons/apple-touch-icon.png",
+    "domain": "amd.com",
+    "version": "66608d9ae678"
+  },
+  {
+    "ticker": "META",
+    "file": "meta.png",
+    "source": "https://s21.q4cdn.com/399680738/files/favicon.ico",
+    "domain": "about.meta.com",
+    "version": "5de096ddd977"
+  },
+  {
+    "ticker": "NFLX",
+    "file": "nflx.png",
+    "source": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2023.ico",
+    "domain": "netflix.com",
+    "version": "01ca7608a8c6"
+  },
+  {
+    "ticker": "GOOGL",
+    "file": "googl.png",
+    "source": "https://www.gstatic.com/images/branding/googleg/1x/googleg_standard_color_128dp.png",
+    "domain": "google.com",
+    "version": "5b95eed86b76"
+  },
+  {
+    "ticker": "INTC",
+    "file": "intc.svg",
+    "source": "https://d1io3yog0oux5.cloudfront.net/_5bcd8acc7e1b5c73a62283d752dd0b96/intel/files/theme/images/header-logo.svg",
+    "domain": "intel.com",
+    "version": "140ef26bd968"
+  },
+  {
+    "ticker": "UBER",
+    "file": "uber.png",
+    "source": "https://www.uber.com/_static/de0e97ed977ad313.png",
+    "domain": "uber.com",
+    "version": "35e9290cbad1"
+  },
+  {
+    "ticker": "SHOP",
+    "file": "shop.png",
+    "source": "https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/c97c60ca19c64a8b5378d9f9e971f7bd.png",
+    "domain": "shopify.com",
+    "version": "b4f8929dca6d"
+  },
+  {
+    "ticker": "MSFT",
+    "file": "msft.png",
+    "source": "https://www.microsoft.com/favicon.ico?v2",
+    "domain": "microsoft.com",
+    "version": "7a6488d9be5c"
+  },
+  {
+    "ticker": "AMZN",
+    "file": "amzn.png",
+    "source": "https://www.amazon.com/favicon.ico",
+    "domain": "amazon.com",
+    "version": "16e0cf788f38"
+  },
+  {
+    "ticker": "WMT",
+    "file": "wmt.svg",
+    "source": "https://corporate.walmart.com/content/dam/corporate/site-images/WMT-Spark-New-SparkYellow-RGB.svg",
+    "domain": "corporate.walmart.com",
+    "version": "914b4da1d1ac"
+  },
+  {
+    "ticker": "DIS",
+    "file": "dis.png",
+    "source": "https://thewaltdisneycompany.com/app/uploads/2026/01/icon-512x512-1.png",
+    "domain": "thewaltdisneycompany.com",
+    "version": "35b2316ecde1"
+  },
+  {
+    "ticker": "NKE",
+    "file": "nke.png",
+    "source": "https://www.nike.com/android-icon-192x192.png",
+    "domain": "nike.com",
+    "version": "ab6c3de903d7"
+  },
+  {
+    "ticker": "SBUX",
+    "file": "sbux.png",
+    "source": "https://www.starbucks.com/pwa-icon.png",
+    "domain": "starbucks.com",
+    "version": "db870aa1ba72"
+  },
+  {
+    "ticker": "PEP",
+    "file": "pep.svg",
+    "source": "https://www.pepsico.com/favicon.svg",
+    "domain": "pepsico.com",
+    "version": "67b72c3af94a"
+  },
+  {
+    "ticker": "KO",
+    "file": "ko.png",
+    "source": "https://www.coca-cola.com/content/dam/onexp/us/en/homepage/CocaColalogor.png/width200.png",
+    "domain": "coca-colacompany.com",
+    "version": "91caac87e572"
+  },
+  {
+    "ticker": "ABNB",
+    "file": "abnb.png",
+    "source": "https://a0.muscache.com/im/pictures/AirbnbPlatformAssets/AirbnbPlatformAssets-Favicons/original/d1fcc0b3-865f-485a-b28b-43ca0bf7c891.png?im_w=240",
+    "domain": "airbnb.com",
+    "version": "83edf664737d"
+  },
+  {
+    "ticker": "ADBE",
+    "file": "adbe.png",
+    "source": "https://www.adobe.com/favicon.ico",
+    "domain": "adobe.com",
+    "version": "3038749fdc76"
+  },
+  {
+    "ticker": "CRM",
+    "file": "crm.svg",
+    "source": "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/logo-salesforce.svg?w=1024",
+    "domain": "salesforce.com",
+    "version": "29bc87240df6"
+  },
+  {
+    "ticker": "V",
+    "file": "v.png",
+    "source": "https://www.visa.com/vcom-assets/content/dam/visa/favicon.ico",
+    "domain": "usa.visa.com",
+    "version": "c73653b546f4"
+  },
+  {
+    "ticker": "MA",
+    "file": "ma.svg",
+    "source": "https://s25.q4cdn.com/479285134/files/images/logo.svg",
+    "domain": "mastercard.com",
+    "version": "89f2a211c55b"
+  },
+  {
+    "ticker": "PYPL",
+    "file": "pypl.png",
+    "source": "https://www.paypalobjects.com/webstatic/icon/pp258.png",
+    "domain": "paypal.com",
+    "version": "6d8050cc8b33"
+  },
+  {
+    "ticker": "SPOT",
+    "file": "spot.png",
+    "source": "https://open.spotifycdn.com/cdn/images/favicon.0f31d2ea.ico",
+    "domain": "open.spotify.com",
+    "version": "771652f0cd76"
+  },
+  {
+    "ticker": "IBM",
+    "file": "ibm.png",
+    "source": "https://www.ibm.com/content/dam/worldwide-content/creative-assets/s-migr/ul/g/18/f9/ibm_logo_pos_blue60_rgb.png",
+    "domain": "ibm.com",
+    "version": "b6d57351a76a"
+  },
+  {
+    "ticker": "PINS",
+    "file": "pins.png",
+    "source": "https://s.pinimg.com/webapp/logo_transparent_144x144-3da7a67b.png",
+    "domain": "pinterest.com",
+    "version": "541076414990"
+  },
+  {
+    "ticker": "COIN",
+    "file": "coin.png",
+    "source": "https://www.coinbase.com/assets/sw-cache/a_4fFhElUj.png",
+    "domain": "coinbase.com",
+    "version": "d41105190b6e"
+  },
+  {
+    "ticker": "DUOL",
+    "file": "duol.png",
+    "source": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+    "domain": "duolingo.com",
+    "version": "9cde6b94e9e0"
+  },
+  {
+    "ticker": "PFE",
+    "file": "pfe.png",
+    "source": "https://www.pfizer.com/profiles/pfecpfizercomus_profile/themes/pfecpfizercomus/favicons/apple-touch-icon.png",
+    "domain": "pfizer.com",
+    "version": "2a52f27ecb69"
+  },
+  {
+    "ticker": "ASML",
+    "file": "asml.png",
+    "source": "https://www.asml.com/favicon.ico",
+    "sourcePage": "https://www.asml.com/en",
+    "domain": "asml.com",
+    "version": "7994baa58321"
+  },
+  {
+    "ticker": "BABA",
+    "file": "baba.png",
+    "source": "https://static.alibabagroup.com/static/favicon.ico",
+    "sourcePage": "https://www.alibabagroup.com/",
+    "domain": "alibabagroup.com",
+    "version": "55f405aa0071"
+  },
+  {
+    "ticker": "CLSK",
+    "file": "clsk.png",
+    "source": "https://www.cleanspark.com/assets/v3/img/icon/favicon-192x192.png",
+    "sourcePage": "https://www.cleanspark.com/",
+    "domain": "cleanspark.com",
+    "version": "bf982b9c71c5"
+  },
+  {
+    "ticker": "CRCL",
+    "file": "crcl.svg",
+    "source": "https://cdn.prod.website-files.com/668c08d1b8a9330bd1d786ad/669a20df8ac2810a6dd50e67_favicon-256.svg",
+    "sourcePage": "https://www.circle.com/",
+    "domain": "circle.com",
+    "version": "d9b82165fa5d"
+  },
+  {
+    "ticker": "CRWV",
+    "file": "crwv.png",
+    "source": "https://docs.coreweave.com/mintlify-assets/_mintlify/favicons/coreweave-dbfa0e8d/q7TRkQVKn67LDDcM/_generated/favicon/android-chrome-192x192.png",
+    "sourcePage": "https://docs.coreweave.com/",
+    "domain": "docs.coreweave.com",
+    "version": "a0dae0c97968"
+  },
+  {
+    "ticker": "DELL",
+    "file": "dell.png",
+    "source": "https://investors.delltechnologies.com/_assets/_2d115b668eb9569931e94aa91d9c5fb3/delltechnologies/files/theme/images/favicons/apple-touch-icon.png",
+    "sourcePage": "https://investors.delltechnologies.com/",
+    "domain": "investors.delltechnologies.com",
+    "version": "4843b9a88a27"
+  },
+  {
+    "ticker": "EWY",
+    "file": "ishares.svg",
+    "source": "https://www.ishares.com/blk-one02-c-assets/cache-1765926417000/images/media-bin/web/global/logos/logo-ishares.svg",
+    "domain": "ishares.com",
+    "displayAdjustment": "Cropped the official logo to the iShares wordmark using its SVG viewBox.",
+    "version": "e7165ee3f59a"
+  },
+  {
+    "ticker": "GME",
+    "file": "gme.png",
+    "source": "https://s205.q4cdn.com/272884106/files/favicon.ico",
+    "sourcePage": "https://investor.gamestop.com/overview/default.aspx",
+    "domain": "investor.gamestop.com",
+    "version": "f7a66d0aabf7"
+  },
+  {
+    "ticker": "IONQ",
+    "file": "ionq.png",
+    "source": "https://cdn.prod.website-files.com/68836cf9cff21bf9efa61419/69134555b96bed09364a35dc_IonQ%20Webclip.png",
+    "sourcePage": "https://www.ionq.com/",
+    "domain": "ionq.com",
+    "version": "b7a71e8464a1"
+  },
+  {
+    "ticker": "MSTR",
+    "file": "mstr.png",
+    "source": "https://store.strategy.com/cdn/shop/files/Strategy_Brand_Mark_Black_Small_d465f4c7-ce15-48c0-9620-0159c35b9622.png?v=1740340339&width=600",
+    "sourcePage": "https://store.strategy.com/",
+    "domain": "store.strategy.com",
+    "version": "bf7a40ea505a"
+  },
+  {
+    "ticker": "MU",
+    "file": "mu.png",
+    "source": "https://www.micron.com/content/dam/micron/global/favicon/apple-icon-180x180.png",
+    "sourcePage": "https://www.micron.com/",
+    "domain": "micron.com",
+    "version": "901d9adcdcf4"
+  },
+  {
+    "ticker": "NBIS",
+    "file": "nbis.svg",
+    "source": "https://nebius.com/favicon/favicon.svg",
+    "sourcePage": "https://nebius.com/about",
+    "domain": "nebius.com",
+    "version": "8cabc8f8f18f"
+  },
+  {
+    "ticker": "ORCL",
+    "file": "orcl.png",
+    "source": "https://www.oracle.com/asset/web/favicons/favicon-192.png",
+    "sourcePage": "https://www.oracle.com/java/technologies/",
+    "domain": "oracle.com",
+    "version": "e6d56f64e868"
+  },
+  {
+    "ticker": "PLTR",
+    "file": "pltr.png",
+    "source": "https://www.palantir.com/favicon.ico",
+    "sourcePage": "https://www.palantir.com/",
+    "domain": "palantir.com",
+    "version": "c811f2db4aa1"
+  },
+  {
+    "ticker": "QQQ",
+    "file": "invesco-mountain.png",
+    "source": "https://www.invesco.com/etc.clientlibs/invesco/clientlibs/main/resources/images/apple-touch-icon.png",
+    "domain": "invesco.com",
+    "displayAdjustment": "None. Unmodified issuer-provided mountain icon selected by the user.",
+    "sourcePage": "https://www.invesco.com/qqq-etf/en/home.html",
+    "version": "2c2d479fdf3d"
+  },
+  {
+    "ticker": "RGTI",
+    "file": "rgti.png",
+    "source": "https://www.rigetti.com/apple-touch-icon.png",
+    "sourcePage": "https://www.rigetti.com/",
+    "domain": "rigetti.com",
+    "version": "b1539ceec55d"
+  },
+  {
+    "ticker": "RKLB",
+    "file": "rklb.png",
+    "source": "https://rocketlabcorp.com/apple_touchicon.png",
+    "sourcePage": "https://rocketlabcorp.com/",
+    "domain": "rocketlabcorp.com",
+    "version": "e8fefe2f6446"
+  },
+  {
+    "ticker": "SGOV",
+    "file": "ishares.svg",
+    "source": "https://www.ishares.com/blk-one02-c-assets/cache-1765926417000/images/media-bin/web/global/logos/logo-ishares.svg",
+    "domain": "ishares.com",
+    "displayAdjustment": "Cropped the official logo to the iShares wordmark using its SVG viewBox.",
+    "version": "e7165ee3f59a"
+  },
+  {
+    "ticker": "SLV",
+    "file": "ishares.svg",
+    "source": "https://www.ishares.com/blk-one02-c-assets/cache-1765926417000/images/media-bin/web/global/logos/logo-ishares.svg",
+    "domain": "ishares.com",
+    "displayAdjustment": "Cropped the official logo to the iShares wordmark using its SVG viewBox.",
+    "version": "e7165ee3f59a"
+  },
+  {
+    "ticker": "SNDK",
+    "file": "sndk.png",
+    "source": "https://www.sandisk.com/content/dam/sandisk/en-us/portal-assets/logos/favicon.ico",
+    "sourcePage": "https://www.sandisk.com/",
+    "domain": "sandisk.com",
+    "version": "dfd2ede3049e"
+  },
+  {
+    "ticker": "SPCX",
+    "file": "spcx.png",
+    "source": "https://cdn.shopify.com/s/files/1/0261/2615/5855/files/X_favicon_3_32x32.png?v=1669158344",
+    "domain": "spacex.com",
+    "displayAdjustment": "Trimmed transparent margins around the SpaceX Store favicon.",
+    "version": "a47613cca67f"
+  },
+  {
+    "ticker": "SPY",
+    "file": "spdr.png",
+    "source": "https://companieslogo.com/img/orig/SPY-fa7aa40a.png?t=1720244494",
+    "domain": "companieslogo.com",
+    "displayAdjustment": "None. Complete SPDR wordmark, unchanged. Independently hosted artwork, not an issuer-hosted download.",
+    "sourcePage": "https://companieslogo.com/spdr-sp500-etf/logo/",
+    "version": "97ee31959efd"
+  },
+  {
+    "ticker": "TSM",
+    "file": "tsm.png",
+    "source": "https://www.tsmc.com/themes/custom/bootstrap_sass/images/logo.png",
+    "sourcePage": "https://www.tsmc.com/english",
+    "domain": "tsmc.com",
+    "version": "53b414dee8f4"
+  },
+  {
+    "ticker": "USAR",
+    "file": "usar.png",
+    "source": "https://www.usare.com/wp-content/uploads/2026/04/cropped-512X512-Favicon-192x192.png",
+    "sourcePage": "https://www.usare.com/",
+    "domain": "usare.com",
+    "version": "fee751204090"
+  },
+  {
+    "ticker": "USO",
+    "file": "uso.png",
+    "source": "https://www.uscfinvestments.com/site-template/assets/favicon/apple-touch-icon.png",
+    "domain": "uscfinvestments.com",
+    "displayAdjustment": "Trimmed white margins around the USCF Investments site icon.",
+    "version": "654a09f9e585"
+  },
+  {
+    "ticker": "ANT",
+    "file": "anthropic.png",
+    "source": "https://www.anthropic.com/images/icons/apple-touch-icon.png",
+    "sourcePage": "https://www.anthropic.com/",
+    "domain": "anthropic.com",
+    "version": "40e3900fcb3a"
+  },
+  {
+    "ticker": "SKHY",
+    "file": "sk-hynix.png",
+    "source": "https://news.skhynix.com/en/wp-content/themes/skhynix/assets/images/ico_favi_bg_white.png",
+    "sourcePage": "https://news.skhynix.com/",
+    "domain": "news.skhynix.com",
+    "version": "832073e767fa"
+  }
+]

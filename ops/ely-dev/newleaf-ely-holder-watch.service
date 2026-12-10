@@ -1,0 +1,31 @@
+[Unit]
+Description=REMO ELYS holder-token watcher
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/newleaf-ely/holder-watch.env
+ConditionPathExists=/etc/newleaf-ely/enable-public-services
+
+[Service]
+Type=simple
+User=newleaf-ely-holder
+Group=newleaf-ely-holder
+WorkingDirectory=/opt/newleaf-ely
+EnvironmentFile=/etc/newleaf-ely/holder-watch.env
+Environment=NEWLEAF_ELY_HOLDER_PUBLIC_FILE=/var/lib/newleaf-ely-public/holder-utility.json
+StateDirectory=newleaf-ely-holder newleaf-ely-public
+StateDirectoryMode=0700
+ExecStart=/bin/sh -c 'chmod 0755 /var/lib/newleaf-ely-public && exec /opt/newleaf-ely-node/bin/node tools/holder_launch_watch.mjs /var/lib/newleaf-ely-holder --watch'
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

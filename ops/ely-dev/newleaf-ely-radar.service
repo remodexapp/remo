@@ -1,0 +1,28 @@
+[Unit]
+Description=REMO ELY holder authentication, Radar and alerts
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/newleaf-ely/enable-public-services
+
+[Service]
+Type=simple
+User=newleaf-ely-radar
+Group=newleaf-ely-radar
+WorkingDirectory=/opt/newleaf-ely
+EnvironmentFile=/etc/newleaf-ely/radar.env
+Environment=NEWLEAF_HOLDER_CONFIG=/var/lib/newleaf-ely-public/holder-utility.json
+ExecStart=/opt/newleaf-ely-node/bin/node tools/holder_radar.mjs
+StateDirectory=newleaf-ely-radar
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

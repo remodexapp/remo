@@ -1,0 +1,237 @@
+{
+  "format": "remo-core-deployment-acceptance-v1",
+  "status": "verified",
+  "checkedAt": "2026-12-10T12:36:16.616Z",
+  "deployer": "0x7F7f2437f9ba7414781EA457AAB23a8723B90775",
+  "sourceChainId": 999,
+  "targetChainId": 99901,
+  "contracts": [
+    {
+      "name": "ElysiumReferenceReceiver",
+      "chainId": 99901,
+      "address": "0xB7D247f7F6ce75cc72927560633fB5bE89F3e71C",
+      "transaction": "0xebf7e678f481fa54c64fd6e2a59d54ab8bdb5f13fb416a6ffb58c1082f0246b0",
+      "runtimeHash": "0xe8da71d28456283a5cc4a717e35f10b5cb878ce16e6f443a3c113fcc91d99d2e",
+      "blockNumber": 21641665
+    },
+    {
+      "name": "HyperCorePriceRelay",
+      "chainId": 999,
+      "address": "0x4141efec06821Db0ea8D824A608dB698DbD111cA",
+      "transaction": "0xd255ee984bef48425ab51531da0864973db92b093d431aed312f6e17d5f45e8a",
+      "runtimeHash": "0x2e0c3e03692555b9cd65f00105d8cf71af41a9397c93ed1a979fefd2544dfb61",
+      "blockNumber": 53526155
+    },
+    {
+      "name": "ElysiumStockHub",
+      "chainId": 99901,
+      "address": "0xd8E3684197B81Add193526B9C31b86e311263e7F",
+      "transaction": "0x5672dcdb1101fb4eb1b8ee5e2e4133fb651f1830011261537c119e85b1bd5609",
+      "runtimeHash": "0x5151a21ada7586e8faf13ac2daddca7abead48c5632bcb8ff41156ed89e93dfb",
+      "blockNumber": 21641950
+    }
+  ],
+  "sourceReferenceTransaction": "0x71cf0e287d9d2f9d501035b5a50580ed9682d66254fe0444b3baed61608ea52c",
+  "sourceReferenceEvent": {
+    "ticketId": "2734478",
+    "sequence": "1",
+    "observedAt": "1796905945",
+    "sourceBlock": "53526302",
+    "pricesHash": "0xae60cec04c92d14748fe281a8669b732082c9dd0e717a81cc96dee6d282b15a8"
+  },
+  "markets": [
+    {
+      "symbol": "NVDA",
+      "token": "0x11265018bF2d5a99fb71EFaE73aD670203C1dF44",
+      "decimals": 18,
+      "operator": "0x8d832439697fc75f5648de1658c5FD2B307515E9",
+      "deliveredPriceMicros": "133100000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "SPY",
+      "token": "0x437c847644ff22Cbcf0eA56896aA25504Aad93b4",
+      "decimals": 18,
+      "operator": "0xC286D703b5C6Eb0d076E4Ff47Ac4DCFe41561D7d",
+      "deliveredPriceMicros": "725950000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "QQQ",
+      "token": "0x9039Ebd84eE2a0e198EB265E692390762995872C",
+      "decimals": 18,
+      "operator": "0x1A803b7125ED0f538044D5d02116A8F040728331",
+      "deliveredPriceMicros": "650460000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "SKHY",
+      "token": "0x455dD9857DfC2CD599DA185bE0203ba8Bb456603",
+      "decimals": 18,
+      "operator": "0xBA8Ed80fe2566331d2B9DBD837b10FbC6895fD19",
+      "deliveredPriceMicros": "131860000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "MU",
+      "token": "0xD4012d8b8095345cF3a83a7C118BbCf58F617079",
+      "decimals": 18,
+      "operator": "0x4cB217bC4D96Cc81134e2E75a83c5EA1c5930e66",
+      "deliveredPriceMicros": "727790000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "ANT",
+      "token": "0xd7d0288Cef796cCc5752B4352f80b74aD2929334",
+      "decimals": 18,
+      "operator": "0x87414aA6ED3781FDDfde1e2057dBF503A63caf76",
+      "deliveredPriceMicros": "120490000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQQQQ",
+      "token": "0x6c4a8a4712c8dEB7d14b97A35c6e96d2e83aE1b7",
+      "decimals": 8,
+      "operator": "0x07DcbF157B5920b4e626BeF1d0DCb3ff3b4E8f38",
+      "deliveredPriceMicros": "648050000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQSPY",
+      "token": "0xacC8303c19a7D686339304405E0519fC14f90b87",
+      "decimals": 8,
+      "operator": "0x598063f4AA33A45dadD32ac978dd6388f4b38914",
+      "deliveredPriceMicros": "719960000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQNVDA",
+      "token": "0x5CeFf5C7316067b81B537a9aE011d6882f0A558A",
+      "decimals": 8,
+      "operator": "0x18c798f6dbf6a4D2d2cC20ecAf79237f31a05De3",
+      "deliveredPriceMicros": "132510000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQTSLA",
+      "token": "0x7559191F12413d122493Fe43dE6d0B4544C6579F",
+      "decimals": 8,
+      "operator": "0x944c2b8325C3927B38A649FA6B687d981884fb0C",
+      "deliveredPriceMicros": "351930000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQAAPL",
+      "token": "0x60F8bf68d4B85CB9079FE68742edAd328d35f004",
+      "decimals": 8,
+      "operator": "0x0099657b57277065BD7f2e77660Ad9FE0724ED4B",
+      "deliveredPriceMicros": "348600000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQGOOG",
+      "token": "0x3ADb8e7a4EDa0A1581b59AA168Aa5dbCB2880f51",
+      "decimals": 8,
+      "operator": "0xf103283005271A816A03c5a948cD34202E12bb57",
+      "deliveredPriceMicros": "281530000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQMETA",
+      "token": "0x6a62E27ea23a933990e3B444cC23809314E9991B",
+      "decimals": 8,
+      "operator": "0x7652e9ed3DF3aCf609789523b37EBDA431734fee",
+      "deliveredPriceMicros": "656550000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQMSFT",
+      "token": "0x05a297057bC92CeA0259D87901a65284E2E32026",
+      "decimals": 8,
+      "operator": "0x208EC4c3Eefe00Eeaa964CF9f36Fd15B9852D66D",
+      "deliveredPriceMicros": "455220000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQAMZN",
+      "token": "0xA98485140Bc6d87C74B5fd59D11F086221Cef0bC",
+      "decimals": 8,
+      "operator": "0x49A3eeCeD2785e6098A41F8b7194a760C152c8fE",
+      "deliveredPriceMicros": "255090000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQMU",
+      "token": "0x85854E22a602FFF395240d0739D42E51f542018a",
+      "decimals": 8,
+      "operator": "0x934857d6fFFD3A522f8F7146759D6989d302CFd6",
+      "deliveredPriceMicros": "725680000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQSPCX",
+      "token": "0x8264c91CedFE6CC078116083d5a3e198c16B1898",
+      "decimals": 8,
+      "operator": "0x5D0079e4662CA9370caA47ac9a4313B46AAc6D32",
+      "deliveredPriceMicros": "138670000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    },
+    {
+      "symbol": "EQANT",
+      "token": "0x529F5B123D6782f0A09f59587Bc87D86aDC65652",
+      "decimals": 8,
+      "operator": "0x97fb2fC89e41307aAd5968950506700BF9A6dB57",
+      "deliveredPriceMicros": "120350000",
+      "observedAt": "1796905945",
+      "sequence": "1",
+      "sourceBlock": "53526302"
+    }
+  ],
+  "publicTradingEnabled": false,
+  "remaining": [
+    "Production domain, private operator ingress and services must be provisioned and accepted.",
+    "The first public trade remains reserved for users."
+  ],
+  "childReferenceTransaction": "0x7e79145b411b1409ac1d433cc334d49920c0dbe713b9b7f943624aec2049a4cf",
+  "childReferenceBlock": {
+    "number": 21642855,
+    "hash": "0x61ec541174127dabb946a3f916d6e40acff0e12c211b50ed441f6f9ab1cb7093",
+    "timestamp": 1796905953
+  },
+  "deliveryLatencySeconds": 8,
+  "childReferenceGasUsed": "645440"
+}

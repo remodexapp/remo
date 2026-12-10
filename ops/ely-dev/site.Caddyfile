@@ -1,0 +1,32 @@
+# Set a distinct ELY domain before validation or installation. No RH domain is reused.
+{$NEWLEAF_ELY_DOMAIN} {
+    root * /opt/newleaf-ely
+    @private path /tools/* /protocol/* /migration/* /ops/* /output/* /.git/* /*.md
+    respond @private 404
+    handle /api/radar/* {
+        reverse_proxy 127.0.0.1:49276
+    }
+    handle /app/holder-utility.json {
+        root * /var/lib/newleaf-ely-public
+        rewrite * /holder-utility.json
+        header Cache-Control "no-store"
+        file_server
+    }
+    handle /app/underlying-quotes.json {
+        root * /var/lib/newleaf-ely-public
+        rewrite * /underlying-quotes.json
+        header Cache-Control "no-store"
+        file_server
+    }
+    handle /app/market-activity.json {
+        root * /var/lib/newleaf-ely-public
+        rewrite * /market-activity.json
+        header Cache-Control "no-store"
+        file_server
+    }
+    handle {
+        @configuration path *.json *.html *.js
+        header @configuration Cache-Control "no-cache"
+        file_server
+    }
+}

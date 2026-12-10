@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh REMO ELY research quotes
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=newleaf-ely-quotes.service
+
+[Install]
+WantedBy=timers.target

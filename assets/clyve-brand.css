@@ -1,0 +1,49 @@
+/* Approved REMO identity, preserving the existing page and component layouts. */
+:root {
+  --home-ink: #172b34;
+  --home-muted: #506169;
+  --home-forest: #315e70;
+  --home-action: #a9d9e8;
+  --home-paper: #f8faf9;
+  --home-mist: #edf3f4;
+  --home-line: #d3dfe2;
+}
+.clyve-wordmark { font-weight: 740; letter-spacing: -.045em; }
+.clyve-mark { background: url("remo-mark.png?v=85b491f76661") center / contain no-repeat; }
+.clyve-brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: url("remo-mark.png?v=85b491f76661") center / contain no-repeat;
+}
+[data-intro-nav] { background: transparent; border-color: transparent; }
+[data-intro-nav].has-scrolled { background: transparent; }
+[data-intro-nav] nav a { color: var(--home-muted); }
+[data-intro-nav] nav a:is(:hover,:focus-visible) { background: #e3eef1; }
+[data-slot=button], .lookup-controls button { color: var(--home-ink); border-color: #91b8c5; }
+[data-slot=button]:hover, .lookup-controls button:hover { background: #bde4ef; border-color: #7ea8b8; }
+[data-slot=button][data-variant=outline] { background: var(--home-paper); border-color: #bfced3; }
+[data-slot=button][data-variant=outline]:hover { background: #edf4f5; }
+main > .home-hero {
+  background:
+    radial-gradient(ellipse 58% 80% at 3% 36%, oklch(79% .045 219 / .86), transparent 81%),
+    radial-gradient(ellipse 52% 71% at 98% 18%, oklch(89% .029 234 / .85), transparent 84%),
+    radial-gradient(ellipse 64% 59% at 94% 92%, oklch(81% .041 224 / .8), transparent 87%),
+    linear-gradient(150deg, oklch(87% .027 216), oklch(95% .011 210) 55%, oklch(88% .03 222));
+}
+.home-hero .hero-light { background: radial-gradient(closest-side, #f1f5f1d6, #e2f0f46b 52%, transparent); }
+.home-hero .horizon::before {
+  background: linear-gradient(180deg, #e2edf0, #f3f7f7 32%);
+  box-shadow: 0 -1px #91b9c5bd, 0 -.4rem 1.6rem #c7e9f0d6, 0 -1.5rem 4.4rem #85b4c27a;
+}
+body[data-theme="dark"] {
+  --brand: #a9d9e8;
+  --primary: #a9d9e8;
+  --primary-foreground: #172b34;
+  --ring: #a9d9e8;
+  --sidebar: #10171b;
+}
+body[data-theme="dark"] #sidebar nav a[aria-current="page"],
+body[data-theme="dark"] #sidebar .sidebar-docs[aria-current="page"] { background: #1c282e; border-color: #34414a; }
+body[data-theme="dark"] #sidebar :focus-visible { outline-color: var(--brand); }

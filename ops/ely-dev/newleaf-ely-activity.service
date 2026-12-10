@@ -1,0 +1,19 @@
+[Unit]
+Description=Index canonical REMO ELY settlements and market volume
+After=network-online.target
+ConditionPathExists=/etc/newleaf-ely/enable-public-services
+
+[Service]
+Type=oneshot
+User=newleaf-ely-holder
+Group=newleaf-ely-holder
+WorkingDirectory=/opt/newleaf-ely
+StateDirectory=newleaf-ely-public
+StateDirectoryMode=0755
+ExecStart=/opt/newleaf-ely-node/bin/node tools/market_activity.mjs
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

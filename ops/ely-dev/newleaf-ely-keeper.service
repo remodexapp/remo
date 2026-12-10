@@ -1,0 +1,29 @@
+[Unit]
+Description=REMO ELY stock-scoped batch settlement keeper
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/newleaf-ely/enable-public-services
+
+[Service]
+Type=simple
+User=newleaf-ely-operator
+Group=newleaf-ely-operator
+WorkingDirectory=/opt/newleaf-ely
+ExecStartPre=/usr/bin/install -d -m 0700 /var/lib/newleaf-ely-spool/jobs /var/lib/newleaf-ely-spool/results
+ExecStart=/opt/newleaf-ely-node/bin/node tools/agent_keeper.mjs --private-only --release /opt/newleaf-ely/app/private-markets.json --private-spool /var/lib/newleaf-ely-spool --state-dir /var/lib/newleaf-ely-keeper --broadcast-mainnet --max-tx-native 0.002 --daily-native 0.01
+StateDirectory=newleaf-ely-keeper newleaf-ely-spool
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

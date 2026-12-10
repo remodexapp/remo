@@ -1,0 +1,4 @@
+The full-frame banner videos are sourced from Pexels. See sources.json for each creator, original video page, media URL and checksum.
+License: https://www.pexels.com/license/
+
+Pexels permits free use of its photos and videos, including in websites and apps, and allows modification without requiring attribution. Do not imply endorsement, sell unaltered copies, redistribute on stock/wallpaper platforms, or use the work as a trademark. See the linked license for full terms.
