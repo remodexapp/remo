@@ -186,7 +186,16 @@ main > .home-hero {
 #how-it-works:not(.is-horizontal) > div, #stocks, .records-layout {
   max-width: var(--home-width); margin-inline: auto; padding: var(--home-space) var(--home-gutter);
 }
-#how-it-works.is-horizontal > div { padding-top: 4rem; }
+#how-it-works.is-horizontal {
+  overflow: clip;
+  height: calc(100svh + var(--walkthrough-distance, 0px));
+}
+#how-it-works.is-horizontal > div {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: 4rem;
+}
 #how-it-works.is-horizontal header { max-width: var(--home-width); padding-inline: var(--home-gutter); }
 #how-it-works.is-horizontal [data-track] {
   padding-left: max(var(--home-gutter), calc((100vw - var(--home-width)) / 2 + var(--home-gutter)));
@@ -398,3 +407,6 @@ footer > div:last-child > div { font-size: .78rem; }
   [data-intro-nav] nav .site-nav-link { width: 32px; }
   [data-intro-nav] > div > [data-slot=button] { padding-inline: .5rem; font-size: .75rem; }
 }
+
+/* Static and mobile reading never inherits a horizontal animation offset. */
+#how-it-works:not(.is-horizontal) [data-track] { transform: none !important; }

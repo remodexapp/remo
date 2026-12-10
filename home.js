@@ -118,25 +118,55 @@ function setUpMotion() {
     const track = story.querySelector("[data-track]");
     const markers = [...story.querySelectorAll("[data-rail]")];
     const travel = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-    const timeline = gsap.timeline({scrollTrigger: {
-      trigger: story, start: "top top", end: () => "+=" + (travel() + .35 * innerHeight),
-      pin: true, scrub: .6, invalidateOnRefresh: true,
-      onUpdate({progress}) {
-        const current = Math.round(progress * (markers.length - 1));
-        markers.forEach((node, i) => { node.dataset.on = String(i <= current); });
-      }
-    }});
-    markers[0].dataset.on = "true";
-    timeline.to(track, {x: () => -travel(), ease: "none"}, 0)
-      .fromTo(story.querySelector("[data-fill]"), {scaleX: 0}, {scaleX: 1, ease: "none"}, 0);
-    pinnedWalkthrough = timeline.scrollTrigger;
+    const distance = () => travel() + .35 * innerHeight;
+    const walkthrough = {start: 0, end: 0};
+    const timeline = gsap.timeline({paused: true})
+      .fromTo(track, {x: 0}, {x: () => -travel(), duration: 1, ease: "none"}, 0)
+      .fromTo(story.querySelector("[data-fill]"), {scaleX: 0}, {scaleX: 1, duration: 1, ease: "none"}, 0);
+    let frame = 0, active = true;
+    // Native sticky owns positioning; progress uses the actual document scroll position.
+    const updateWalkthrough = () => {
+      frame = 0;
+      if (!active) return;
+      const start = story.getBoundingClientRect().top + window.scrollY;
+      const length = distance();
+      walkthrough.start = start;
+      walkthrough.end = start + length;
+      const progress = Math.max(0, Math.min(1, (window.scrollY - start) / length));
+      timeline.progress(progress);
+      const current = Math.round(progress * (markers.length - 1));
+      markers.forEach((node, i) => { node.dataset.on = String(i <= current); });
+    };
+    const queueWalkthrough = () => {
+      if (active && !frame) frame = requestAnimationFrame(updateWalkthrough);
+    };
+    const measureWalkthrough = () => {
+      if (!active || document.hidden) return;
+      story.style.setProperty("--walkthrough-distance", distance() + "px");
+      timeline.invalidate();
+      queueWalkthrough();
+    };
+    pinnedWalkthrough = walkthrough;
+    measureWalkthrough();
+    window.addEventListener("scroll", queueWalkthrough, {passive: true});
+    window.addEventListener("resize", measureWalkthrough);
+    window.addEventListener("pageshow", measureWalkthrough);
+    document.addEventListener("visibilitychange", measureWalkthrough);
+    document.fonts.ready.then(measureWalkthrough);
     return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      timeline.revert();
+      window.removeEventListener("scroll", queueWalkthrough);
+      window.removeEventListener("resize", measureWalkthrough);
+      window.removeEventListener("pageshow", measureWalkthrough);
+      document.removeEventListener("visibilitychange", measureWalkthrough);
       pinnedWalkthrough = null;
       story.classList.remove("is-horizontal");
+      story.style.removeProperty("--walkthrough-distance");
       markers.forEach(node => delete node.dataset.on);
     };
   });
-  document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
 
 const motionVisibility = new IntersectionObserver(entries => {
