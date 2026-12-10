@@ -72,6 +72,14 @@
       "source": "https://raw.githubusercontent.com/lucide-icons/lucide/c1a02a04d4f3f7049d44567d62b8b06cff0b9103/icons/external-link.svg",
       "sha256": "3891241b8c3bfc3a8a930078f26ffc5a7e9763da6d0162ace2050b28d4c1d1fe",
       "adaptation": "Original geometry split into body/detail symbols; reuses existing workspace hover motion."
+    },
+    {
+      "glyph": "brand-x",
+      "icon": "X",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/x.svg",
+      "sha256": "693e68863eceb8dc9f72e2acd386ab9c20a10858dab2c076212f7084cb7a32fe",
+      "license": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md",
+      "adaptation": "Unmodified X silhouette, using currentColor and the existing workspace icon interaction."
     }
   ]
 }
